@@ -7,7 +7,7 @@ export default [
     her: { yaw: -28, roll: 3, spine: { side: -8 }, head: { turn: 20, tilt: 6 }, armL: { to: 'self.hipL', off: [0, 0.06, 0], pole: [1, -0.2, -0.5] }, armR: { el: 8, az: 10, bend: 16 }, legR: { side: -6 }, legL: { fwd: 20, knee: 42, side: -2, foot: -8, toeOut: 12 } },
   },
   {
-    id: 'her-over-shoulder', name: 'Over the Shoulder', cats: ['portrait', 'standing'], tags: ['glance', 'elegant', 'back detail', 'dress', 'golden hour', 'classic'],
+    id: 'her-over-shoulder', name: 'Shoulder Look', cats: ['portrait', 'standing'], tags: ['glance', 'elegant', 'back detail', 'dress', 'golden hour', 'classic'],
     view: { yaw: 20, pitch: 3 },
     tips: ['Turn your back to the camera, then twist your chest and bring your chin back over your shoulder.', 'Drop that shoulder a little and lead with your chin, not your nose.', 'Photographer: stand slightly to the side she is turning toward and catch her eyes, not just her profile.'],
     her: { yaw: 150, roll: -3, spine: { twist: -30, side: 6 }, head: { turn: -75, nod: 6, tilt: -8 }, armR: { el: 8, az: -15, bend: 20 }, armL: { to: 'self.waistFrontL', pole: [0.6, -1, 0] }, legL: { side: -5 }, legR: { fwd: 18, knee: 40, side: -2, foot: -8, toeOut: 10 } },
@@ -31,7 +31,7 @@ export default [
     her: { yaw: 15, spine: { side: 3 }, head: { tilt: 6, nod: -4, turn: -6 }, armL: { to: 'self.chin', off: [0.05, -0.075, 0.02], pole: [0.1, -1, 0.4] }, armR: { to: 'self.chin', off: [-0.044, -0.075, 0.046], pole: [0.1, -1, 0.4] }, legL: { side: -4 }, legR: { fwd: 12, knee: 26, foot: -8, toeOut: 8 } },
   },
   {
-    id: 'her-hair-tuck', name: 'Hair Tuck', cats: ['candid', 'portrait'], tags: ['laugh', 'natural', 'shy', 'genuine smile', 'breezy', 'in between moments'],
+    id: 'her-hair-tuck', name: 'Tuck & Smile', cats: ['candid', 'portrait'], tags: ['laugh', 'natural', 'shy', 'genuine smile', 'breezy', 'in between moments'],
     view: { yaw: -10, pitch: 3 },
     tips: ['Tuck a strand of hair behind your ear and look down as you do it.', 'Think of something funny - the shot is the laugh right after.', 'Keep your shoulders loose and your weight on one hip.', 'Photographer: shoot a burst; the in-between frames are the keepers.'],
     her: { yaw: -15, spine: { side: -4, bend: 8 }, head: { nod: 16, tilt: -10, turn: 12 }, armR: { to: 'self.earR', off: [-0.015, 0.005, 0.006], pole: [0.2, -1, 0.8] }, armL: { to: 'self.waistFrontR', off: [-0.01, 0, 0.03], pole: [0.3, -1, 0.9] }, legR: { side: -4 }, legL: { fwd: 14, knee: 30, foot: -7.5, toeOut: 10 } },
@@ -55,7 +55,7 @@ export default [
     her: { yaw: -20, spine: { twist: 8, side: -3 }, head: { nod: 10, turn: -20, tilt: -8 }, armR: { el: 40, az: -10, bend: 22 }, armL: { el: 15, az: 80, bend: 30 }, legL: { fwd: 22, knee: 8, foot: -7 }, legR: { fwd: -14, knee: 32, foot: -2 } },
   },
   {
-    id: 'her-walk-away', name: 'Glance Back', cats: ['walking', 'candid'], tags: ['from behind', 'look back', 'travel', 'street', 'beach', 'follow me'],
+    id: 'her-walk-away', name: 'Walk-Away Glance', cats: ['walking', 'candid'], tags: ['from behind', 'look back', 'travel', 'street', 'beach', 'follow me'],
     view: { yaw: 30, pitch: 3 },
     tips: ['Walk away from the camera at an easy pace.', 'Every few steps, look back over your shoulder without stopping.', 'Let your arms swing naturally - no posing hands.', 'Photographer: stay put and shoot a burst each time she turns.'],
     her: { yaw: 165, spine: { twist: -25 }, head: { turn: -75, tilt: -6, nod: 4 }, armL: { el: 18, az: -60, bend: 15 }, armR: { el: 14, az: 70, bend: 25 }, legL: { fwd: 22, knee: 8, foot: -7 }, legR: { fwd: -14, knee: 32, foot: -2 } },

@@ -16,7 +16,7 @@ export default [
   },
   {
     id: 'walking-away', name: 'Walking Away', cats: ['walking', 'candid'], tags: ['from behind', 'sunset', 'beach', 'path', 'faceless', 'shy'],
-    view: { yaw: 160, pitch: 6 },
+    view: { yaw: 20, pitch: 6 },
     tips: ['Walk away from the camera holding hands, in step.', 'Turn your heads toward each other so the profiles show.', 'Great when one of you is camera shy - wide shot, lots of scenery.'],
     him: { x: 0.28, yaw: 180, head: { look: 'her.face' }, armL: { to: 'her.handR', pole: [0.3, -1, 0.2] }, armR: { el: 14, az: -70, bend: 22 }, legL: { fwd: -14, knee: 22, foot: 20 }, legR: { fwd: 20, knee: 6 } },
     her: { x: -0.26, yaw: 180, head: { look: 'him.face' }, armR: { el: 22, az: 5, bend: 10 }, armL: { el: 14, az: 70, bend: 24 }, legL: { fwd: -14, knee: 22, foot: 24 }, legR: { fwd: 20, knee: 6 } },

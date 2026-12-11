@@ -155,9 +155,9 @@ export function anchorPos(fig, name, out = new THREE.Vector3()) {
 }
 export const ANCHOR_NAMES = Object.keys(ANCHORS);
 
-export function samplePoints(fig) {
+export function samplePoints(fig, skip) {
   const H = fig.d.H, out = [];
-  for (const [bone, x, y, z] of GROUND_PTS) out.push(fig.bones[bone].localToWorld(V(x * H, y * H, z * H)));
+  for (const [bone, x, y, z] of GROUND_PTS) if (!skip || !skip.has(bone)) out.push(fig.bones[bone].localToWorld(V(x * H, y * H, z * H)));
   return out;
 }
 
@@ -238,9 +238,11 @@ export function applyPose(figs, pose) {
       f.root.updateMatrixWorld(true);
       continue;
     }
-    // ground on everything except IK hands (they follow), unless told otherwise
+    // ground on everything except IK arms: they're still a hanging placeholder here and land after
+    const skip = new Set();
+    for (const S of ['L', 'R']) if (sp['arm' + S]?.to) { skip.add('farm' + S); skip.add('hand' + S); }
     let low = Infinity;
-    for (const p of samplePoints(f)) low = Math.min(low, p.y);
+    for (const p of samplePoints(f, skip)) low = Math.min(low, p.y);
     f.root.position.y -= low - (sp.lift || 0);
     f.root.updateMatrixWorld(true);
   }

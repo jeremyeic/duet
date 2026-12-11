@@ -29,6 +29,7 @@ console.log('stage built in', Math.round(performance.now() - t0), 'ms');
 st.resize(360, 480);
 const out = document.getElementById('out');
 if (q.has('big')) { document.body.style.setProperty('--w', '270px'); }
+if (q.has('one')) { out.style.gridTemplateColumns = 'repeat(auto-fill, minmax(150px, 1fr))'; document.body.style.setProperty('--w', '140px'); }
 const report = [];
 for (const p of poses) {
   const div = document.createElement('div'); div.className = 'p';
@@ -38,7 +39,8 @@ for (const p of poses) {
     const errs = contactErrors(st.figs, p);
     const lows = ['him', 'her'].filter(id => p[id]).map(id => id + ' low ' + lowestPoint(st.figs[id]).toFixed(3));
     info = errs.map(e => `<span class="${e.err > 0.03 ? 'bad' : 'ok'}">${e.who}.${e.arm}&rarr;${e.to} ${(e.err * 100).toFixed(1)}cm</span>`).join(' &middot; ') + '<br>' + lows.join(' &middot; ');
-    const views = [[p.view?.yaw ?? 15, p.view?.pitch ?? 5], [0, 4], [90, 4], [(p.view?.yaw ?? 15) + 180, 8]];
+    let views = [[p.view?.yaw ?? 15, p.view?.pitch ?? 5], [0, 4], [90, 4], [(p.view?.yaw ?? 15) + 180, 8]];
+    if (q.has('one')) views = views.slice(0, 1);
     let imgs = '';
     for (const [y, pi] of views) { st.frame(y, pi, 360 / 480, 1.08); st.render(); imgs += `<img src="${cv.toDataURL()}" title="yaw ${y}">`; }
     div.innerHTML = `<h3>${p.name} <small>(${p.id})</small></h3>${imgs}<div>${info}</div>`;

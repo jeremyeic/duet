@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render a contact sheet of poses with the pose lab, headless.
 Each pose gets 4 views: its own view, front, side (from his/her left... yaw 90) and back.
-Usage: <venv>/bin/python tools/sheet.py FILE [OUT.png] [--only id,id] [--mirror] [--big]
+Usage: <venv>/bin/python tools/sheet.py FILE [OUT.png] [--only id,id] [--mirror] [--big] [--sculpt] [--one]
 FILE is a module in src/poses (e.g. seed) or 'all'.  Prints contact errors (cm) as JSON."""
 import sys, os, json, threading, http.server, functools
 from playwright.sync_api import sync_playwright
@@ -16,7 +16,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=ROOT))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-url = f'http://127.0.0.1:{srv.server_port}/tools/lab.html?file={file}' + (f'&only={only}' if only else '') + ('&mirror=1' if '--mirror' in sys.argv else '') + ('&big=1' if '--big' in sys.argv else '') + ('&avatar=sculpt' if '--sculpt' in sys.argv else '')
+url = f'http://127.0.0.1:{srv.server_port}/tools/lab.html?file={file}' + (f'&only={only}' if only else '') + ('&mirror=1' if '--mirror' in sys.argv else '') + ('&big=1' if '--big' in sys.argv else '') + ('&avatar=sculpt' if '--sculpt' in sys.argv else '') + ('&one=1' if '--one' in sys.argv else '')
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'])
     pg = b.new_page(viewport={'width': 1180, 'height': 900})

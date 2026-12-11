@@ -23,7 +23,7 @@ export default [
     her: { x: 0, z: -0.14, seat: 1.0, spine: { bend: 14 }, head: { nod: 30 }, legL: { fwd: 80, spread: 22, knee: 80, foot: 10 }, legR: { fwd: 80, spread: 22, knee: 80, foot: 10 }, armL: { to: 'him.cheekR', pole: [0.5, -1, -0.3] }, armR: { to: 'him.cheekL', pole: [0.5, -1, -0.3] } },
   },
   {
-    id: 'wall-lean-duo', name: 'Wall Lean', cats: ['leaning', 'standing', 'candid'], tags: ['wall', 'street', 'city', 'mural', 'holding hands', 'casual', 'cool'],
+    id: 'wall-lean-duo', name: 'Lean on the Wall', cats: ['leaning', 'standing', 'candid'], tags: ['wall', 'street', 'city', 'mural', 'holding hands', 'casual', 'cool'],
     view: { yaw: 10, pitch: 4 },
     props: [{ type: 'wall', x: 0, z: -0.44, w: 1.5, h: 1.95 }],
     tips: ['Lean your backs against the wall side by side and hold hands between you.', 'Each put your outside foot flat on the wall behind you, knee forward.', 'Look at each other and laugh, or both glance down and away for a moody street shot.'],

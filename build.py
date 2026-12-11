@@ -5,6 +5,7 @@ import hashlib, os, re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'three.module.min.js',
          'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png']
+FILES += sorted('assets/' + f for f in os.listdir(os.path.join(ROOT, 'assets')) if f.endswith('.bin'))
 FILES += sorted('src/' + os.path.relpath(os.path.join(d, f), os.path.join(ROOT, 'src')) for d, _, fs in os.walk(os.path.join(ROOT, 'src')) for f in fs if f.endswith('.js'))
 h = hashlib.sha256()
 for f in FILES:

@@ -42,7 +42,7 @@ All angles are in degrees, and every field is optional. A figure faces +Z, its *
 
 The foot turns with the shin. To keep a foot flat on the floor, set `foot` to about `fwd - knee`. For a seated leg with `fwd: 80, knee: 58`, that means `foot: 22`.
 
-For knees-up sitting on the ground, use `fwd` 115–120 with `knee` 122–130. A low `fwd` with a big `knee` makes a squat.
+For knees-up sitting on the ground, use `seat: 0` with `fwd` around 145, `knee` around 120 and `foot` around 28. A low `fwd` with a big `knee` makes a squat.
 
 When neither `seat` nor `y` is set, each figure is **auto-grounded**: its lowest point (heels, toes, knees, bottom, back, head, hands) is put on y = 0. That makes kneeling, lying and sitting on the ground work for free.
 
@@ -62,6 +62,8 @@ So an IK hand can target any anchor on either figure, including the other person
 - Lifts and carries: set her `y` (hip height). Her arms can IK to his `nape` or `shoulderL/R`, and his arms to her `upperBack`, `kneeL/R`, `seatL/R` or `thighL/R`.
 - Check the straight-on front view as well as the pose's own `view`. Heads hiding behind heads read badly.
 - `src/poses/standing.js`, `playful.js` and `seated.js` are good examples: read a few before you write.
+- IK `off` is in world space, so it doesn't turn with the body. `side` on a raised thigh moves the knee inward: use `spread` to open knees.
+- Grounding ignores IK arms, since they land after it, so hands reaching for a target never lift a seated body.
 
 ## Anchors
 
