@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#f6f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Duet">
+<title>Duet</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="home">
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">◐◑</span> Duet</div>
+    <button class="icon-btn" id="btn-settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+    </button>
+  </header>
+  <h1 class="title">Poses for<br><em>the two of you</em></h1>
+  <p class="sub" id="sub"></p>
+  <label class="search">
+    <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <input id="q" type="search" placeholder="Search: cozy, beach, kiss, laugh…" autocomplete="off" enterkeyhint="search">
+  </label>
+  <nav class="chips" id="chips" aria-label="Categories"></nav>
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <p class="empty" id="empty" hidden>No poses match. Try another word.</p>
+  <button class="fab" id="btn-random" aria-label="Surprise me">
+    <svg viewBox="0 0 24 24" width="20" height="20"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="9" r="1.4" fill="currentColor"/><circle cx="15" cy="15" r="1.4" fill="currentColor"/><circle cx="15" cy="9" r="1.4" fill="currentColor"/><circle cx="9" cy="15" r="1.4" fill="currentColor"/></svg>
+    Surprise me
+  </button>
+</main>
+
+<section id="detail" class="sheet" hidden aria-modal="true" role="dialog">
+  <header class="bar">
+    <button class="icon-btn" id="d-back" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="bar-right">
+      <button class="icon-btn" id="d-flip" aria-label="Swap sides" title="Swap sides"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 7h11l-3-3M17 17H6l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn heart" id="d-save" aria-label="Save"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+    </div>
+  </header>
+  <div class="viewer" id="viewer">
+    <canvas id="d-canvas"></canvas>
+    <div class="legend" id="legend"></div>
+    <div class="hint" id="d-hint">Drag to turn · pinch to zoom</div>
+    <div class="angles" id="angles">
+      <button data-a="front">Front</button><button data-a="three">¾</button><button data-a="side">Side</button><button data-a="above">Above</button>
+    </div>
+    <button class="nav prev" id="d-prev" aria-label="Previous pose">‹</button>
+    <button class="nav next" id="d-next" aria-label="Next pose">›</button>
+  </div>
+  <div class="info">
+    <div class="cats" id="d-cats"></div>
+    <h2 id="d-name"></h2>
+    <ol class="tips" id="d-tips"></ol>
+    <div class="tags" id="d-tags"></div>
+    <button class="primary" id="d-camera">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      Line it up in the camera
+    </button>
+  </div>
+</section>
+
+<section id="cam" class="cam" hidden aria-modal="true" role="dialog">
+  <video id="cam-video" playsinline muted autoplay></video>
+  <canvas id="cam-canvas"></canvas>
+  <div class="cam-top">
+    <button class="icon-btn light" id="cam-close" aria-label="Close camera"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="cam-name" id="cam-name"></div>
+    <button class="icon-btn light" id="cam-switch" aria-label="Switch camera"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 12.5a2.5 2.5 0 0 1 4.5-1.5M14.5 13.5A2.5 2.5 0 0 1 10 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+  <p class="cam-msg" id="cam-msg" hidden></p>
+  <div class="cam-help" id="cam-help">Drag the outline over the two of you · pinch to resize · twist with two fingers</div>
+  <div class="cam-bottom">
+    <button class="pill" id="cam-prev" aria-label="Previous pose">‹</button>
+    <button class="pill" id="cam-fade">Outline</button>
+    <button class="shutter" id="cam-snap" aria-label="Take photo"></button>
+    <button class="pill" id="cam-flip">Swap</button>
+    <button class="pill" id="cam-next" aria-label="Next pose">›</button>
+  </div>
+  <a class="cam-last" id="cam-last" hidden download="duet.jpg"><img alt="Last photo"></a>
+</section>
+
+<section id="settings" class="sheet small" hidden aria-modal="true" role="dialog">
+  <header class="bar"><h2>The two of you</h2><button class="icon-btn" id="s-close" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+  <p class="note">The mannequins are built to your real heights, so every pose shows who reaches where.</p>
+  <div class="person" data-id="him">
+    <span class="dot"></span><input class="nm" maxlength="14" aria-label="His name">
+    <select class="ft" aria-label="Feet"></select><select class="in" aria-label="Inches"></select>
+  </div>
+  <div class="person" data-id="her">
+    <span class="dot"></span><input class="nm" maxlength="14" aria-label="Her name">
+    <select class="ft" aria-label="Feet"></select><select class="in" aria-label="Inches"></select>
+  </div>
+  <button class="primary" id="s-done">Done</button>
+  <button class="link" id="s-reset">Reset to 6′1″ and 5′8″</button>
+</section>
+
+<canvas id="thumb-canvas" width="300" height="380" hidden></canvas>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

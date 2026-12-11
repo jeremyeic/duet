@@ -115,9 +115,10 @@ function applyFK(fig, sp) {
     if (!a.to) setArmFK(fig, S, s, a);
     else setArmFK(fig, S, s, { el: 8, bend: 10 });   // placeholder until IK
     const l = sp['leg' + S] || {};
+    // order: twist, swing forward, open sideways, then 'spread' (turn the raised thigh outward about the vertical)
     _q.setFromAxisAngle(AZ, s * rad(l.side));
     _q2.setFromAxisAngle(AX, -rad(l.fwd));
-    B['thigh' + S].quaternion.copy(_q).multiply(_q2).multiply(new THREE.Quaternion().setFromAxisAngle(AY, s * rad(l.twist)));
+    B['thigh' + S].quaternion.setFromAxisAngle(AY, s * rad(l.spread)).multiply(_q).multiply(_q2).multiply(new THREE.Quaternion().setFromAxisAngle(AY, s * rad(l.twist)));
     B['shin' + S].quaternion.setFromAxisAngle(AX, rad(l.knee));
     B['foot' + S].quaternion.setFromEuler(_e.set(rad(l.foot), s * rad(l.toeOut), 0, 'YXZ'));
   }

@@ -58,10 +58,8 @@ export function createStage(canvas, opts = {}) {
   const stage = {
     renderer, scene, camera, get figs() { return figs; },
     setPeople(p) { people = { him: { ...PEOPLE.him, ...p.him }, her: { ...PEOPLE.her, ...p.her } }; build(); if (current) stage.setPose(current); },
-    setGhost(on, opacity = 0.6) {
-      for (const id in figs) { const m = figs[id].material; m.transparent = on; m.opacity = on ? opacity : 1; m.depthWrite = true; }
-      ground.visible = !on;
-    },
+    // camera overlay: no floor shadow (the canvas itself is faded with CSS, so no see-through joints)
+    setGhost(on) { ground.visible = !on; },
     setPose(pose) {
       current = pose;
       for (const id of ['him', 'her']) figs[id].root.visible = !!pose[id];

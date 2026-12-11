@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "duet", "runtimeExecutable": "python3", "runtimeArgs": ["/Users/jeremyeichhorn/Documents/Games/duet/tools/serve.py", "8795"], "port": 8795 }
+  ]
+}
