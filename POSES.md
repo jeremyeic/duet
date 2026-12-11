@@ -65,6 +65,18 @@ So an IK hand can target any anchor on either figure, including the other person
 - IK `off` is in world space, so it doesn't turn with the body. `side` on a raised thigh moves the knee inward: use `spread` to open knees.
 - Grounding ignores IK arms, since they land after it, so hands reaching for a target never lift a seated body.
 
+## Lessons from the third batch (poses 158–315)
+
+- **Cross-legged sitting** needs thigh `twist` as well as `spread`, for example `legL { fwd: 96, spread: 50, twist: 90, knee: 140 }` with `seat: 0` and the other leg at `fwd: 86` so the shins don't collide.
+- **Seated feet on a ~0.46 m seat** often only reach the floor with the shin tucked back (`knee` a little more than `fwd`, negative `foot`). A shin straight down pushes the foot through the floor. A figure on the ground floats if a leg points even slightly below flat: use `fwd` around 93–97 with `seat: 0`, or about 90 + the lean when reclined.
+- **`pitch` tilts the legs too**: when leaning back, a thigh's real angle is `fwd` plus the lean. `seat: 0` with a backward `pitch` can push the hips under the floor; leave `seat` out and let auto-grounding place it.
+- **Lying on her back:** `spread`, not `side`, drops bent knees to one side. FK forearms only bend "forward", so overhead arms on a figure lying on her back stay nearly straight.
+- **The IK pole is in the chest's frame**, so for side-lying or reclined bodies, work out which way world-down is before choosing a pole.
+- **Not checked by the test:** feet sunk into a prop, bodies passing through walls, seated figures floating, propped elbows or hands below the floor (IK arms don't hold a body up), and head direction. Check these by eye in all four views, or measure them with a small script.
+- **Kisses:** at 13 cm height difference he can't kiss the crown of her head on flat ground. Use a temple kiss with explicit head angles, or put her on a step.
+- **Stairs:** with 0.3 m treads, a foot one step down sits about 0.75 m in front of the pelvis. Seat people with their feet two steps down, or make the lower step deeper.
+- **Hands on a back:** target `upperBack` with offsets instead of `shoulderBlade`, which renders as small spiky shapes.
+
 ## Anchors
 
 L/R names follow the figure's own left and right.
