@@ -45,8 +45,9 @@ When neither `seat` nor `y` is set, each figure is **auto-grounded**: its lowest
 Solve order:
 1. FK for both figures
 2. Grounding
-3. IK arms, run twice so that a hand reaching for a hand works
-4. Look-at heads
+3. Look-at heads
+4. IK arms, run twice so that a hand reaching for a hand works
+5. Heads that look at an arm or hand anchor aim again
 
 So an IK hand can target any anchor on either figure, including the other person's hand when that arm is FK. Don't make both hands of a hand-hold IK to each other: make one FK and point the other at it. A figure's own anchors work too: `self.lapR`, `self.hipL`.
 
@@ -56,7 +57,7 @@ L/R names follow the figure's own left and right.
 
 ```
 headTop head forehead face nose lips chin backHead cheekL/R earL/R
-neck nape shoulderL/R chest upperBack shoulderBladeL/R ribsL/R
+neck nape shoulderL/R chest upperBack midBack shoulderBladeL/R ribsL/R
 waistL/R waistBackL/R waistFrontL/R lowBack belly hipL/R seatL/R
 lapL/R thighL/R kneeL/R shinL/R armL/R elbowL/R forearmL/R handL/R wristL/R
 ```

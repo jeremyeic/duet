@@ -1,3 +1,117 @@
-// Poses: see POSES.md
+// Standing, embrace and kiss poses.  Format: see POSES.md.
+// Facing setup used a lot here: him at -x with yaw 90 (facing +X), her at +x with yaw -90 (facing -X).
+// Then his LEFT and her RIGHT are on the far side (-Z); his RIGHT and her LEFT face the camera (+Z).
 export default [
+  {
+    id: 'heart-to-heart', name: 'Heart to Heart', cats: ['close', 'romantic'], tags: ['hug', 'cozy', 'cheek on chest', 'calm', 'eyes closed', 'warm'],
+    view: { yaw: 30, pitch: 4 },
+    tips: ['She rests her cheek on his chest, turned toward the camera.', 'He wraps both arms high around her back and rests his cheek on the top of her head.', 'Shoulders down, breathe out - let the hug be real.'],
+    him: { x: -0.13, yaw: 90, spine: { bend: 4 }, head: { nod: 18, turn: -55, tilt: -8 }, armL: { to: 'her.waistBackR', off: [0, 0.14, 0], pole: [0.5, -0.6, -0.6] }, armR: { to: 'her.waistBackL', off: [0, 0.1, 0], pole: [0.5, -0.6, -0.6] }, legL: { side: 4 }, legR: { side: 4, fwd: 4 } },
+    her: { x: 0.13, yaw: -90, spine: { bend: 6 }, head: { turn: 70, tilt: 6, nod: 6 }, armL: { to: 'him.waistBackR', pole: [0.5, -0.7, -0.5] }, armR: { to: 'him.waistBackL', pole: [0.5, -0.7, -0.5] }, legL: { fwd: 6, knee: 12 }, legR: { side: 2 } },
+  },
+  {
+    id: 'forehead-kiss', name: 'Forehead Kiss', cats: ['kiss', 'romantic', 'close'], tags: ['tender', 'sweet', 'eyes closed', 'quiet', 'soft', 'wedding'],
+    view: { yaw: 22, pitch: 3 },
+    tips: ['He kisses her forehead - your height gap makes this effortless.', 'She closes her eyes and drops her chin a touch.', 'Her hands rest flat on his chest; his hold the small of her back.'],
+    him: { x: -0.15, yaw: 90, spine: { bend: 6 }, head: { nod: 12 }, armL: { to: 'her.waistBackR', pole: [0.7, -0.4, -0.5] }, armR: { to: 'her.waistBackL', pole: [0.7, -0.4, -0.5] }, legL: { side: 4 }, legR: { side: 4, fwd: -5 } },
+    her: { x: 0.13, yaw: -90, head: { nod: 16 }, armL: { to: 'him.chest', off: [0, -0.03, 0.06], pole: [0.3, -1, -0.3] }, armR: { to: 'him.chest', off: [0, -0.03, -0.06], pole: [0.3, -1, -0.3] }, legL: { fwd: 6, knee: 12 } },
+  },
+  {
+    id: 'tiptoe-kiss', name: 'Tiptoe Kiss', cats: ['kiss', 'romantic'], tags: ['foot pop', 'movie', 'sweet', 'date night', 'city'],
+    view: { yaw: 25, pitch: 3 },
+    tips: ['She rises onto her toes and pops her back foot.', 'Her hands frame his face; his hands hold her waist.', 'Tilt your heads opposite ways so noses don\'t bump.'],
+    him: { x: -0.15, yaw: 90, spine: { bend: 8 }, head: { nod: 12, tilt: -12 }, armL: { to: 'her.waistBackR', pole: [0.7, -0.5, -0.4] }, armR: { to: 'her.waistBackL', pole: [0.7, -0.5, -0.4] }, legL: { side: 4 }, legR: { side: 4 } },
+    her: { x: 0.12, yaw: -90, spine: { bend: 3 }, head: { nod: -6, tilt: -12 }, armL: { to: 'him.cheekR', pole: [0.5, -0.8, -0.3] }, armR: { to: 'him.cheekL', pole: [0.5, -0.8, -0.3] }, legL: { foot: 24 }, legR: { fwd: 4, knee: 80, foot: 45 } },
+  },
+  {
+    id: 'slow-dance', name: 'Slow Dance', cats: ['romantic', 'classic'], tags: ['dance', 'wedding', 'first dance', 'elegant', 'evening'],
+    view: { yaw: 20, pitch: 3 },
+    tips: ['Classic hold: his left hand holds her right out to the side, his right hand on her shoulder blade.', 'Her left hand rests on his shoulder.', 'Sway for real and shoot a burst - the in-between frames are the good ones.'],
+    him: { x: 0.15, yaw: -90, head: { look: 'her.face' }, armL: { el: 55, az: 55, bend: 85 }, armR: { to: 'her.shoulderBladeL', pole: [0.8, 0, -0.4] }, legL: { fwd: 10, knee: 6 }, legR: { side: 3 } },
+    her: { x: -0.14, yaw: 90, spine: { bend: -4 }, head: { look: 'him.face', tilt: 6 }, armR: { to: 'him.handL', pole: [0.5, -1, -0.2] }, armL: { to: 'him.shoulderR', pole: [0.6, -0.6, -0.3] }, legR: { fwd: -10, knee: 10 }, legL: { side: 3 } },
+  },
+  {
+    id: 'the-dip', name: 'The Dip', cats: ['romantic', 'classic', 'kiss'], tags: ['dance', 'dramatic', 'wedding', 'movie', 'bold'],
+    view: { yaw: 15, pitch: 4 },
+    tips: ['He steps forward into a lunge and supports her upper back with his arm - she keeps her own weight on her back foot.', 'She arches back, chin lifted, one leg extended with the toe pointed.', 'Practise slowly first. Shoot from low and to the side.'],
+    him: { x: -0.16, yaw: 90, spine: { bend: 24 }, head: { look: 'her.face' }, armR: { to: 'her.upperBack', pole: [0.8, -0.6, 0] }, armL: { to: 'her.waistBackR', pole: [0.6, -0.8, -0.2] }, legR: { fwd: 45, knee: 65, foot: 20 }, legL: { fwd: -28, knee: 6, foot: 8 } },
+    her: { x: 0.18, yaw: -90, pitch: -38, spine: { bend: -14 }, head: { nod: -18, turn: 30 }, armR: { to: 'him.shoulderL', pole: [0.6, -0.4, -0.4] }, armL: { el: 75, az: -30, bend: 20 }, legR: { fwd: -28, knee: 40, foot: 10 }, legL: { fwd: -5, knee: 10, foot: 45 } },
+  },
+  {
+    id: 'cheek-kiss-laugh', name: 'Cheek Kiss', cats: ['kiss', 'candid', 'standing'], tags: ['laugh', 'joy', 'cute', 'playful', 'smile'],
+    view: { yaw: 5, pitch: 3 },
+    tips: ['He sneaks a kiss on her cheek; she tips her head away laughing.', 'His arm wraps around her waist, her hand lands on his chest.', 'Keep shooting - the real laugh comes a second later.'],
+    him: { x: -0.16, z: -0.06, yaw: 30, spine: { bend: 8, side: 10 }, head: { look: 'her.cheekR' }, armL: { to: 'her.waistL', pole: [0.3, 0.2, -1] }, armR: { to: 'self.hipR', off: [0, 0, 0.03] }, legL: { side: 3 }, legR: { side: 5 } },
+    her: { x: 0.1, yaw: -8, head: { tilt: 12, nod: -12, turn: 10 }, armR: { to: 'him.chest', pole: [0.3, -1, -0.3] }, armL: { to: 'him.handL', off: [0, 0, 0.02] }, legL: { fwd: 8, knee: 14 }, legR: { side: 3 } },
+  },
+  {
+    id: 'nose-to-nose', name: 'Nose to Nose', cats: ['close', 'romantic'], tags: ['eskimo kiss', 'smile', 'cute', 'intimate', 'winter'],
+    view: { yaw: 25, pitch: 3 },
+    tips: ['Noses just touching, smiling - not quite a kiss.', 'His hands cup her face; her hands hold his waist.', 'Shoot from the side so both profiles show.'],
+    him: { x: -0.14, yaw: 90, spine: { bend: 10 }, head: { nod: 22 }, armL: { to: 'her.cheekR', pole: [0.4, -1, -0.2] }, armR: { to: 'her.cheekL', pole: [0.4, -1, -0.2] }, legL: { side: 4 }, legR: { side: 4 } },
+    her: { x: 0.14, yaw: -90, head: { nod: -10 }, armL: { to: 'him.waistR', pole: [0.5, -1, -0.3] }, armR: { to: 'him.waistL', pole: [0.5, -1, -0.3] }, legL: { fwd: 6, knee: 10 } },
+  },
+  {
+    id: 'hold-me-close', name: 'Hold Me Close', cats: ['close', 'romantic', 'standing'], tags: ['arms around neck', 'gaze', 'smile', 'date night', 'easy'],
+    view: { yaw: 28, pitch: 3 },
+    tips: ['Her arms loop around his neck, his hands rest on her waist.', 'Hips close, shoulders a little apart - she leans back and looks up.', 'Talk to each other; laugh at something real.'],
+    him: { x: -0.15, yaw: 90, spine: { bend: 4 }, head: { look: 'her.face' }, armL: { to: 'her.waistR', pole: [0.6, -0.6, -0.4] }, armR: { to: 'her.waistL', pole: [0.6, -0.6, -0.4] }, legL: { side: 4 }, legR: { side: 4 } },
+    her: { x: 0.15, yaw: -90, spine: { bend: -6 }, head: { look: 'him.face' }, armL: { to: 'him.nape', off: [0, 0, 0.04], pole: [1, 0.3, -0.2] }, armR: { to: 'him.nape', off: [0, 0, -0.04], pole: [1, 0.3, -0.2] }, legL: { fwd: 8, knee: 14 } },
+  },
+  {
+    id: 'back-to-back', name: 'Back to Back', cats: ['standing', 'classic', 'playful'], tags: ['confident', 'fun', 'arms crossed', 'power couple', 'street', 'engagement'],
+    view: { yaw: 0, pitch: 4 },
+    tips: ['Stand back to back, shoulders just touching, and turn your heads to the camera.', 'He crosses his arms; she puts a hand on her hip.', 'Big smiles, or go full serious "album cover" - both work.'],
+    him: { x: -0.17, yaw: -80, spine: { bend: -3 }, head: { turn: 60, tilt: 4 }, armR: { to: 'self.ribsL', pole: [1, -0.6, 0] }, armL: { to: 'self.armR', pole: [1, -0.6, 0] }, legL: { side: 6 }, legR: { side: 6 } },
+    her: { x: 0.15, yaw: 80, spine: { bend: -3 }, head: { turn: -60, tilt: -6 }, armL: { to: 'self.hipL', pole: [1, -0.2, 0] }, armR: { el: 8, bend: 15 }, legL: { fwd: 10, knee: 18, toeOut: 10 }, legR: { side: 3 } },
+  },
+  {
+    id: 'cupped-cheek', name: 'Cupped Cheek', cats: ['romantic', 'close'], tags: ['gaze', 'tender', 'quiet', 'golden hour', 'soft'],
+    view: { yaw: 30, pitch: 3 },
+    tips: ['She lays her hand gently on his cheek; her other hand rests on his chest.', 'He looks down at her, hands on her waist.', 'Hold the gaze for a slow count of three, then smile.'],
+    him: { x: -0.17, yaw: 90, spine: { bend: 4 }, head: { nod: 20 }, armR: { to: 'her.waistL', pole: [0.5, -1, -0.3] }, armL: { to: 'her.waistBackR', pole: [0.8, -0.3, -0.4] }, legL: { side: 4 }, legR: { side: 4 } },
+    her: { x: 0.15, yaw: -90, head: { look: 'him.face', tilt: 6 }, armL: { to: 'him.cheekR', pole: [0.3, -1, -0.4] }, armR: { to: 'him.chest', off: [0, -0.04, -0.05], pole: [0.3, -1, -0.3] }, legL: { fwd: 6, knee: 12 } },
+  },
+  {
+    id: 'classic-portrait', name: 'Classic Portrait', cats: ['classic', 'standing'], tags: ['formal', 'wedding', 'engagement', 'family photo', 'easy', 'elegant'],
+    view: { yaw: 0, pitch: 4 },
+    tips: ['She stands slightly in front of him, angled toward him; both bodies turn about 30 degrees to the camera.', 'His hand rests on her waist; her hand rests on his.', 'Chins slightly forward and down - it sharpens the jawline.'],
+    him: { x: -0.12, z: -0.1, yaw: 25, head: { turn: -18, tilt: 4 }, armL: { to: 'her.waistFrontR', pole: [0.3, -0.4, -1] }, armR: { to: 'self.hipR', off: [0, 0, 0.03], pole: [1, -0.5, -0.2] }, legL: { side: 4 }, legR: { side: 5 } },
+    her: { x: 0.1, z: 0.06, yaw: -30, head: { turn: 28, tilt: 8 }, armR: { to: 'him.handL', off: [0, 0.02, 0.02] }, armL: { el: 10, az: 10, bend: 25 }, legR: { fwd: 8, knee: 16 }, legL: { side: 3, toeOut: 8 } },
+  },
+  {
+    id: 'shoulder-rest', name: 'Chin on Shoulder', cats: ['close', 'standing', 'candid'], tags: ['cozy', 'cute', 'smile', 'from behind', 'easy'],
+    view: { yaw: 12, pitch: 4 },
+    tips: ['She hugs him from behind, up on her toes, and rests her chin on his shoulder.', 'He holds her arms against his chest and leans his head toward hers.', 'Both look at the camera.'],
+    him: { x: 0, z: 0, yaw: 0, head: { turn: 22, tilt: 8 }, armL: { to: 'her.forearmL' }, armR: { to: 'her.handR', off: [0, 0, 0.03] }, legL: { side: 4 }, legR: { side: 4 } },
+    her: { x: 0.17, z: -0.26, yaw: 0, spine: { bend: 15 }, head: { tilt: -12, nod: -6 }, armL: { to: 'him.belly', off: [0.05, 0.06, 0], pole: [0.5, -1, -0.4] }, armR: { to: 'him.belly', off: [-0.02, 0.09, 0.01], pole: [0.5, -1, -0.4] }, legL: { foot: 20 }, legR: { foot: 20 } },
+  },
+  {
+    id: 'tiptoe-hug', name: 'Tiptoe Hug', cats: ['close', 'playful'], tags: ['reunion', 'joy', 'airport', 'foot pop', 'excited', 'hug'],
+    view: { yaw: 30, pitch: 4 },
+    tips: ['She throws her arms over his shoulders and pops up on her toes.', 'He hugs her tight around the waist.', 'Her face toward the camera over his shoulder - eyes closed, big smile.'],
+    him: { x: -0.11, z: -0.05, yaw: 90, spine: { bend: 4 }, head: { turn: -25, nod: 12, tilt: -6 }, armL: { to: 'her.waistBackR', pole: [1, 0, -0.3] }, armR: { to: 'her.waistBackL', pole: [1, 0, -0.3] }, legL: { side: 4 }, legR: { side: 4 } },
+    her: { x: 0.11, z: 0.07, yaw: -90, spine: { bend: 4 }, head: { turn: 70, tilt: 4 }, armL: { to: 'him.upperBack', off: [0, 0, 0.06], pole: [0.6, 0.2, -0.7] }, armR: { to: 'him.upperBack', off: [0, -0.02, -0.06], pole: [0.6, 0.2, -0.7] }, legL: { foot: 30 }, legR: { knee: 70, foot: 40 } },
+  },
+  {
+    id: 'hands-together', name: 'Hands Together', cats: ['standing', 'candid', 'romantic'], tags: ['laugh', 'gaze', 'simple', 'beach', 'field', 'easy'],
+    view: { yaw: 20, pitch: 3 },
+    tips: ['Face each other at arm\'s length and hold both hands low between you.', 'Look at each other, not the camera - tell a joke.', 'Shoot from the side with lots of space around you.'],
+    him: { x: -0.3, yaw: 90, head: { look: 'her.face' }, armL: { to: 'her.handR', pole: [0.2, -1, 0] }, armR: { to: 'her.handL', pole: [0.2, -1, 0] }, legL: { side: 4 }, legR: { side: 4, fwd: -4 } },
+    her: { x: 0.3, yaw: -90, head: { look: 'him.face', tilt: 8 }, armL: { el: 30, az: 85, bend: 15 }, armR: { el: 30, az: 85, bend: 15 }, legL: { fwd: 6, knee: 12 } },
+  },
+  {
+    id: 'over-the-shoulder', name: 'Over the Shoulder', cats: ['romantic', 'standing'], tags: ['glance', 'gaze', 'from behind', 'elegant', 'golden hour'],
+    view: { yaw: 10, pitch: 4 },
+    tips: ['He stands behind her with his hands on her shoulders.', 'She turns her head back over her shoulder to look up at him and reaches for his hand.', 'Shoot from her side so you catch her profile.'],
+    him: { x: -0.05, z: -0.24, yaw: 5, head: { look: 'her.face' }, armL: { to: 'her.shoulderL', pole: [0.4, -1, -0.6] }, armR: { to: 'her.shoulderR', pole: [0.4, -1, -0.6] }, legL: { side: 4 }, legR: { side: 4 } },
+    her: { x: 0.03, z: 0.02, yaw: 15, spine: { twist: -25 }, head: { turn: -70, nod: -12 }, armR: { to: 'him.handR' }, armL: { el: 8, bend: 15 }, legL: { fwd: 8, knee: 14 }, legR: { side: 3 } },
+  },
+  {
+    id: 'collar-pull', name: 'Collar Pull', cats: ['kiss', 'playful'], tags: ['flirty', 'fun', 'almost kiss', 'date night', 'sassy'],
+    view: { yaw: 25, pitch: 3 },
+    tips: ['She grabs his collar with both hands and pulls him down toward her.', 'He leans in, hands on her hips, grinning.', 'Stop a breath before the kiss - that\'s the shot.'],
+    him: { x: -0.17, yaw: 90, spine: { bend: 14 }, head: { nod: 22 }, armL: { to: 'her.hipR' }, armR: { to: 'her.hipL' }, legL: { side: 4 }, legR: { side: 4, fwd: -6 } },
+    her: { x: 0.15, yaw: -90, head: { nod: -12, tilt: 6 }, armL: { to: 'him.neck', off: [0, -0.03, 0.05], pole: [0.3, -1, -0.4] }, armR: { to: 'him.neck', off: [0, -0.03, -0.05], pole: [0.3, -1, -0.4] }, legL: { fwd: 6, knee: 12 } },
+  },
 ];

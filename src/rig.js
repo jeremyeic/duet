@@ -42,7 +42,7 @@ const ANCHORS = {
   neck: ['neck', 0, 0.02, 0.02], nape: ['neck', 0, 0.025, -0.025],
   shoulderL: ['chest', 0.11, 0.165, -0.005], chest: ['chest', 0, 0.09, 0.068], upperBack: ['chest', 0, 0.1, -0.066],
   shoulderBladeL: ['chest', 0.055, 0.11, -0.062], ribsL: ['chest', 0.085, 0.03, 0.01],
-  waistL: ['spine', 0.072, 0.035, 0], waistBackL: ['spine', 0.05, 0.035, -0.045], lowBack: ['spine', 0, 0.03, -0.055],
+  midBack: ['chest', 0, 0.01, -0.062], waistL: ['spine', 0.072, 0.035, 0], waistBackL: ['spine', 0.05, 0.035, -0.045], lowBack: ['spine', 0, 0.03, -0.055],
   belly: ['spine', 0, 0.035, 0.058], waistFrontL: ['spine', 0.045, 0.035, 0.05],
   hipL: ['body', 0.098, -0.015, 0], seatL: ['body', 0.045, -0.035, -0.065], lapL: ['thighL', 0, -0.12, 0.045],
   thighL: ['thighL', 0.035, -0.12, 0], kneeL: ['shinL', 0, 0.0, 0.03], shinL: ['shinL', 0, -0.12, 0.022],
@@ -239,6 +239,17 @@ export function applyPose(figs, pose) {
     f.root.position.y -= low - (sp.lift || 0);
   }
   for (const id of ids) figs[id].root.updateMatrixWorld(true);
+  // heads first, so a hand reaching for a face finds it where it will end up
+  const ARMY = /(hand|wrist|forearm|elbow|arm)[LR]$/;
+  const heads = onlyArmTargets => {
+    for (const id of ids) {
+      const hv = pose[id].head;
+      if (!hv || !hv.look) continue;
+      if (onlyArmTargets && !(typeof hv.look === 'string' && ARMY.test(hv.look))) continue;
+      lookAt(figs[id], target(figs, figs[id], hv.look, hv.off), hv.tilt); figs[id].root.updateMatrixWorld(true);
+    }
+  };
+  heads(false);
   // IK arms, two passes so a hand that reaches for a hand that just moved still lands
   for (let pass = 0; pass < 2; pass++) {
     for (const id of ids) for (const [S, s] of [['L', 1], ['R', -1]]) {
@@ -246,11 +257,8 @@ export function applyPose(figs, pose) {
       if (a && a.to) { solveArmIK(figs[id], S, s, target(figs, figs[id], a.to, a.off), a.pole); figs[id].root.updateMatrixWorld(true); }
     }
   }
-  // heads
-  for (const id of ids) {
-    const hv = pose[id].head;
-    if (hv && hv.look) { lookAt(figs[id], target(figs, figs[id], hv.look, hv.off), hv.tilt); figs[id].root.updateMatrixWorld(true); }
-  }
+  // heads that watch a hand look again now the hands are placed
+  heads(true);
 }
 
 // how far each IK hand ended up from its target (meters) - the engine test and the pose lab use this
