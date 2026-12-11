@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Duet close-up</title>
+<style>body{margin:0;background:linear-gradient(#f7efe6,#eadfd3)}canvas{display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script type="module">
+// Big render of one pose for judging the avatars.  ?file=seed&id=pose-id&yaw=0&pitch=4&w=900&h=1200&style=mannequin
+import { createStage } from '../src/stage.js';
+import { preloadAvatars } from '../src/avatar.js';
+const q = new URLSearchParams(location.search), W = +q.get('w') || 900, H = +q.get('h') || 1200;
+await preloadAvatars();
+const POSES = (await import('../src/poses/' + (q.get('file') || 'seed') + '.js')).default;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const style = q.get('style') || 'mannequin';
+const st = createStage(cv, { preserve: true, pixelRatio: 1, avatar: 'sculpt', looks: { him: { style }, her: { style } } });
+st.resize(W, H);
+st.setPose(POSES.find(p => p.id === (q.get('id') || 'side-by-side')));
+st.frame(+(q.get('yaw') || 0), +(q.get('pitch') || 4), W / H, 1.08, 1);
+st.render();
+document.title = 'READY';
+</script></body></html>

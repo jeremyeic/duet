@@ -24,53 +24,59 @@ function bodySpec(f) {
   const m = !f, P = [];
   const E = (bone, g, k, cx, cy, cz, rx, ry, rz) => P.push({ t: 'E', bone, g, k, p: [cx, cy, cz, rx, ry, rz] });
   const C = (bone, g, k, ax, ay, az, bx, by, bz, r1, r2) => P.push({ t: 'C', bone, g, k, p: [ax, ay, az, bx, by, bz, r1, r2] });
-  // torso
-  E('body', 'core', 0.03, 0, 0.008, -0.006, f ? 0.096 : 0.086, f ? 0.068 : 0.064, f ? 0.066 : 0.06);
-  for (const s of [1, -1]) E('body', 'core', 0.03, s * 0.043, -0.022, -0.038, f ? 0.054 : 0.046, f ? 0.056 : 0.05, f ? 0.05 : 0.042);   // glutes
-  E('spine', 'core', 0.04, 0, 0.042, 0.008, f ? 0.068 : 0.077, 0.072, f ? 0.054 : 0.057);                                            // waist / belly
-  E('chest', 'core', 0.035, 0, 0.068, 0, f ? 0.084 : 0.097, f ? 0.092 : 0.1, f ? 0.06 : 0.066);                                        // ribcage
-  E('chest', 'core', 0.03, 0, 0.055, -0.026, f ? 0.088 : 0.104, 0.08, 0.048);                                                          // back / lats
-  C('chest', 'core', 0.03, -0.098, 0.145, -0.01, 0.098, 0.145, -0.01, f ? 0.033 : 0.04, f ? 0.033 : 0.04);                             // shoulder girdle
-  for (const s of [1, -1]) C('chest', 'core', 0.025, 0, 0.168, -0.018, s * 0.092, 0.148, -0.01, f ? 0.03 : 0.036, f ? 0.028 : 0.034);  // trapezius
-  if (m) for (const s of [1, -1]) E('chest', 'core', 0.02, s * 0.046, 0.094, 0.034, 0.05, 0.04, 0.034);                               // pecs
-  else for (const s of [1, -1]) E('chest', 'core', 0.022, s * 0.042, 0.066, 0.04, 0.035, 0.033, 0.032);                               // bust
-  C('neck', 'core', 0.022, 0, -0.01, -0.002, 0, 0.052, 0.008, f ? 0.025 : 0.029, f ? 0.022 : 0.026);
+  // torso: tapered V for him, an hourglass for her
+  E('body', 'core', 0.03, 0, 0.006, -0.006, f ? 0.094 : 0.082, f ? 0.066 : 0.062, f ? 0.064 : 0.058);                                  // pelvis
+  for (const s of [1, -1]) E('body', 'core', 0.03, s * 0.042, -0.022, -0.036, f ? 0.052 : 0.044, f ? 0.054 : 0.048, f ? 0.048 : 0.04);   // glutes
+  E('spine', 'core', 0.045, 0, 0.042, 0.006, f ? 0.064 : 0.072, 0.07, f ? 0.052 : 0.055);                                              // waist / belly
+  E('chest', 'core', 0.04, 0, 0.066, 0, f ? 0.08 : 0.093, f ? 0.09 : 0.098, f ? 0.058 : 0.064);                                         // ribcage
+  E('chest', 'core', 0.035, 0, 0.082, -0.022, f ? 0.084 : 0.106, 0.07, 0.045);                                                         // back / lats (wide up top)
+  for (const s of [1, -1]) {
+    C('chest', 'core', 0.025, s * 0.012, 0.118, 0.004, s * 0.074, 0.13, -0.01, f ? 0.019 : 0.023, f ? 0.024 : 0.028);          // collarbone, sloping up to the shoulder
+    E('chest', 'core', 0.025, s * 0.08, 0.12, -0.012, f ? 0.025 : 0.029, f ? 0.026 : 0.029, f ? 0.026 : 0.029);                 // shoulder joint
+  }                         // shoulder line
+  for (const s of [1, -1]) C('chest', 'core', 0.03, 0, 0.158, -0.026, s * 0.074, 0.126, -0.016, f ? 0.02 : 0.023, f ? 0.019 : 0.022); // trapezius, sloping, set back
+  if (m) for (const s of [1, -1]) E('chest', 'core', 0.025, s * 0.045, 0.094, 0.032, 0.048, 0.038, 0.032);                             // pecs
+  else for (const s of [1, -1]) E('chest', 'core', 0.03, s * 0.041, 0.06, 0.04, 0.038, 0.034, 0.03);                                  // bust
+  C('neck', 'core', 0.018, 0, -0.016, -0.004, 0, 0.05, 0.006, f ? 0.024 : 0.028, f ? 0.021 : 0.025);                                   // neck
   // head: a smooth, featureless mannequin egg with a soft nose ridge and chin (no ears, brows or lips)
-  E('head', 'core', 0.03, 0, 0.074, -0.004, f ? 0.043 : 0.045, f ? 0.059 : 0.061, f ? 0.052 : 0.054);                                  // cranium
-  E('head', 'core', 0.035, 0, 0.048, 0.018, f ? 0.035 : 0.038, f ? 0.05 : 0.053, f ? 0.035 : 0.037);                                    // face plane
-  E('head', 'core', 0.025, 0, 0.02, 0.026, f ? 0.023 : 0.028, f ? 0.02 : 0.023, f ? 0.021 : 0.023);                                     // jaw / chin
-  C('head', 'core', 0.012, 0, 0.07, 0.049, 0, 0.05, 0.058, 0.004, 0.0065);                                                              // nose ridge
-  // arms
+  const hs = 0.97;   // display mannequins carry slightly small heads
+  E('head', 'core', 0.03, 0, 0.074 * hs + 0.004, -0.004, (f ? 0.043 : 0.045) * hs, (f ? 0.059 : 0.061) * hs, (f ? 0.052 : 0.054) * hs);   // cranium
+  E('head', 'core', 0.035, 0, 0.048 * hs + 0.003, 0.017, (f ? 0.035 : 0.038) * hs, (f ? 0.05 : 0.053) * hs, (f ? 0.035 : 0.037) * hs);    // face plane
+  E('head', 'core', 0.025, 0, 0.022, 0.025, (f ? 0.022 : 0.027) * hs, (f ? 0.02 : 0.022) * hs, (f ? 0.02 : 0.022) * hs);                  // jaw / chin
+  C('head', 'core', 0.012, 0, 0.069, 0.047, 0, 0.051, 0.055, 0.0038, 0.006);                                                              // nose ridge
+  // arms: rounded shoulder cap, long smooth limbs, slim wrists
   for (const [S, s] of [['L', 1], ['R', -1]]) {
     const g = 'arm' + S;
-    E('uarm' + S, g, 0.02, s * 0.006, -0.012, 0, f ? 0.031 : 0.039, f ? 0.04 : 0.047, f ? 0.031 : 0.039);                              // deltoid
-    C('uarm' + S, g, 0.02, 0, -0.01, 0, 0, -0.178, 0, f ? 0.025 : 0.03, f ? 0.019 : 0.023);
-    E('uarm' + S, g, 0.02, 0, -0.092, 0.008, f ? 0.021 : 0.027, 0.05, f ? 0.021 : 0.027);                                              // biceps
-    E('farm' + S, g, 0.015, 0, -0.002, -0.004, f ? 0.02 : 0.024, 0.026, f ? 0.02 : 0.024);                                             // elbow
-    C('farm' + S, g, 0.02, 0, -0.005, 0, 0, -0.136, 0, f ? 0.021 : 0.026, f ? 0.0135 : 0.016);
-    E('farm' + S, g, 0.02, 0, -0.042, 0.004, f ? 0.022 : 0.028, 0.046, f ? 0.02 : 0.024);                                              // forearm muscle
-    E('hand' + S, g, 0.012, 0, -0.034, 0.002, f ? 0.012 : 0.0135, f ? 0.034 : 0.037, f ? 0.027 : 0.03);                               // palm
-    E('hand' + S, g, 0.012, 0, -0.076, -0.002, f ? 0.0095 : 0.0105, f ? 0.033 : 0.036, f ? 0.024 : 0.026);                            // fingers
-    C('hand' + S, g, 0.008, -s * 0.002, -0.018, 0.024, -s * 0.007, -0.052, 0.034, 0.0095, 0.0068);                                    // thumb
+    E('uarm' + S, g, 0.025, s * 0.001, -0.034, 0, f ? 0.027 : 0.032, f ? 0.042 : 0.048, f ? 0.027 : 0.032);                             // deltoid
+    C('uarm' + S, g, 0.02, 0, -0.026, 0, 0, -0.178, 0, f ? 0.025 : 0.029, f ? 0.019 : 0.023);
+    E('uarm' + S, g, 0.025, 0, -0.095, 0.006, f ? 0.02 : 0.025, 0.05, f ? 0.02 : 0.025);                                               // biceps
+    E('farm' + S, g, 0.02, 0, -0.002, -0.004, f ? 0.019 : 0.022, 0.024, f ? 0.019 : 0.022);                                            // elbow
+    C('farm' + S, g, 0.02, 0, -0.005, 0, 0, -0.138, 0, f ? 0.02 : 0.024, f ? 0.012 : 0.014);
+    E('farm' + S, g, 0.025, 0, -0.04, 0.003, f ? 0.02 : 0.024, 0.042, f ? 0.018 : 0.021);                                              // forearm (no Popeye swell)
+    E('hand' + S, g, 0.01, 0, -0.03, 0.002, f ? 0.0105 : 0.012, f ? 0.03 : 0.033, f ? 0.024 : 0.027);                                  // palm
+    C('hand' + S, g, 0.012, -s * 0.002, -0.05, 0.001, -s * 0.007, -0.094, -0.002, f ? 0.0085 : 0.0095, f ? 0.0055 : 0.006);              // fingers, tapering and curling in
+    for (const z of [-1, 1]) C('hand' + S, g, 0.008, -s * 0.002, -0.05, z * 0.013, -s * 0.006, -0.088, z * 0.011, 0.0065, 0.0045);      // finger edges
+    C('hand' + S, g, 0.008, -s * 0.003, -0.016, 0.022, -s * 0.009, -0.05, 0.03, 0.0085, 0.0058);                                       // thumb
   }
   // legs
   for (const [S, s] of [['L', 1], ['R', -1]]) {
     const g = 'leg' + S;
-    C('thigh' + S, g, 0.03, s * 0.004, 0.01, -0.004, 0, -0.226, 0, f ? 0.056 : 0.051, f ? 0.031 : 0.032);
-    E('thigh' + S, g, 0.03, 0, -0.088, 0.012, f ? 0.049 : 0.046, 0.086, f ? 0.043 : 0.041);                                           // quads
-    E('shin' + S, g, 0.02, 0, 0, 0.006, f ? 0.03 : 0.033, 0.034, f ? 0.03 : 0.033);                                                    // knee
-    C('shin' + S, g, 0.02, 0, 0, 0, 0, -0.232, 0, f ? 0.029 : 0.031, f ? 0.017 : 0.019);
-    E('shin' + S, g, 0.025, 0, -0.072, -0.013, f ? 0.034 : 0.036, 0.072, f ? 0.032 : 0.034);                                          // calf
-    C('foot' + S, g, 0.015, 0, 0.012, -0.002, 0, -0.018, -0.004, f ? 0.019 : 0.021, f ? 0.021 : 0.023);                               // ankle
-    E('foot' + S, g, 0.015, 0, -0.021, -0.012, 0.021, 0.02, 0.024);                                                                     // heel
-    E('foot' + S, g, 0.02, 0, -0.025, 0.046, f ? 0.024 : 0.027, f ? 0.016 : 0.017, f ? 0.064 : 0.069);                                 // foot
-    E('foot' + S, g, 0.015, 0, -0.029, 0.1, f ? 0.025 : 0.028, 0.012, 0.026);                                                           // toes
+    C('thigh' + S, g, 0.03, s * 0.004, 0.01, -0.004, 0, -0.226, 0, f ? 0.055 : 0.05, f ? 0.03 : 0.031);
+    E('thigh' + S, g, 0.03, 0, -0.085, 0.01, f ? 0.047 : 0.044, 0.088, f ? 0.042 : 0.04);                                             // quads
+    E('shin' + S, g, 0.025, 0, 0, 0.004, f ? 0.028 : 0.031, 0.032, f ? 0.028 : 0.031);                                                 // knee
+    C('shin' + S, g, 0.02, 0, 0, 0, 0, -0.232, 0, f ? 0.028 : 0.03, f ? 0.016 : 0.018);
+    E('shin' + S, g, 0.03, 0, -0.07, -0.012, f ? 0.032 : 0.034, 0.075, f ? 0.03 : 0.032);                                             // calf
+    C('foot' + S, g, 0.015, 0, 0.012, -0.002, 0, -0.016, -0.002, f ? 0.017 : 0.019, f ? 0.019 : 0.021);                               // ankle
+    E('foot' + S, g, 0.015, 0, -0.022, -0.012, 0.02, 0.019, 0.023);                                                                     // heel
+    E('foot' + S, g, 0.02, 0, -0.015, 0.03, f ? 0.021 : 0.024, 0.022, f ? 0.042 : 0.046);                                             // instep (rises to the ankle)
+    E('foot' + S, g, 0.02, 0, -0.026, 0.045, f ? 0.023 : 0.026, f ? 0.015 : 0.016, f ? 0.058 : 0.062);                                // sole
+    E('foot' + S, g, 0.015, 0, -0.028, 0.088, f ? 0.023 : 0.026, 0.012, 0.022);                                                         // toes
   }
   // display-mannequin finish: slimmer limbs and wider blends, so muscles and joints read as one sleek surface
   for (const q of P) {
-    if (q.g === 'core') { q.k *= 1.35; continue; }
-    const hf = /^(hand|foot)/.test(q.bone), sc = hf ? 0.97 : 0.9;
-    q.k *= hf ? 1.3 : 2.0;
+    if (q.g === 'core') { q.k *= 1.2; continue; }
+    const hf = /^(hand|foot)/.test(q.bone), sc = hf ? 0.9 : 0.86;
+    q.k *= hf ? 1.15 : 1.4;
     if (q.t === 'E') { q.p[3] *= sc; q.p[5] *= sc; if (!hf) q.p[4] *= 1.05; } else { q.p[6] *= sc; q.p[7] *= sc; }
   }
   return P;
@@ -213,7 +219,7 @@ export function sculptBody(fig, key) {
   const kj = 0.022 * H;
   const sdf = (x, y, z) => {
     let core = groupD(0, x, y, z);
-    core = smin(core, groupD(1, x, y, z), kj); core = smin(core, groupD(2, x, y, z), kj);
+    core = smin(core, groupD(1, x, y, z), kj * 1.5); core = smin(core, groupD(2, x, y, z), kj * 1.5);   // wide shoulder blend: no seam at the armpit
     return Math.min(smin(core, groupD(3, x, y, z), kj * 1.2), smin(core, groupD(4, x, y, z), kj * 1.2));
   };
   // bounds from the bones
@@ -221,7 +227,7 @@ export function sculptBody(fig, key) {
   for (const n of BONE_NAMES) box.expandByPoint(fig.bones[n].getWorldPosition(new THREE.Vector3()));
   box.expandByScalar(0.16 * H);
   box.min.y = Math.max(box.min.y, -0.03 * H);
-  const cell = 0.0058 * H;
+  const cell = 0.005 * H;
   const { pos, idx } = surfaceNets(sdf, box.min, box.max, cell);
   const nrm = refine(sdf, pos, cell * 0.5);
   // skin weights from how close each bone's shapes are to the vertex
