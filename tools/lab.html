@@ -24,7 +24,7 @@ if (only) poses = poses.filter(p => only.split(',').includes(p.id));
 if (q.has('mirror')) poses = poses.map(mirrorPose);
 const cv = document.createElement('canvas'); cv.width = 360; cv.height = 480;
 const t0 = performance.now();
-const st = createStage(cv, { preserve: true, pixelRatio: 1, avatar: q.get('avatar') || 'mannequin' });
+const st = createStage(cv, { preserve: true, pixelRatio: 1, avatar: q.get('avatar') || 'mannequin', looks: { him: { style: q.get('style') || 'mannequin' }, her: { style: q.get('style') || 'mannequin' } } });
 console.log('stage built in', Math.round(performance.now() - t0), 'ms');
 st.resize(360, 480);
 const out = document.getElementById('out');

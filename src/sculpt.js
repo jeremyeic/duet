@@ -33,15 +33,13 @@ function bodySpec(f) {
   C('chest', 'core', 0.03, -0.098, 0.145, -0.01, 0.098, 0.145, -0.01, f ? 0.033 : 0.04, f ? 0.033 : 0.04);                             // shoulder girdle
   for (const s of [1, -1]) C('chest', 'core', 0.025, 0, 0.168, -0.018, s * 0.092, 0.148, -0.01, f ? 0.03 : 0.036, f ? 0.028 : 0.034);  // trapezius
   if (m) for (const s of [1, -1]) E('chest', 'core', 0.02, s * 0.046, 0.094, 0.034, 0.05, 0.04, 0.034);                               // pecs
-  else for (const s of [1, -1]) E('chest', 'core', 0.016, s * 0.043, 0.066, 0.044, 0.037, 0.036, 0.034);                              // bust
-  C('neck', 'core', 0.022, 0, -0.01, -0.002, 0, 0.052, 0.008, f ? 0.028 : 0.033, f ? 0.026 : 0.031);
-  // head
-  E('head', 'core', 0.02, 0, 0.076, -0.006, f ? 0.044 : 0.046, f ? 0.057 : 0.059, f ? 0.053 : 0.055);                                  // cranium
-  E('head', 'core', 0.025, 0, 0.05, 0.02, f ? 0.037 : 0.04, f ? 0.05 : 0.053, f ? 0.034 : 0.036);                                      // face
-  E('head', 'core', 0.018, 0, 0.018, 0.028, f ? 0.024 : 0.031, f ? 0.019 : 0.023, f ? 0.02 : 0.023);                                   // jaw / chin
-  C('head', 'core', 0.006, 0, 0.068, 0.051, 0, 0.049, 0.062, 0.0055, 0.0085);                                                          // nose
-  C('head', 'core', 0.012, -0.02, 0.078, 0.047, 0.02, 0.078, 0.047, 0.008, 0.008);                                                     // brow
-  for (const s of [1, -1]) E('head', 'core', 0.006, s * 0.046, 0.058, 0.002, 0.008, 0.016, 0.011);                                     // ears
+  else for (const s of [1, -1]) E('chest', 'core', 0.022, s * 0.042, 0.066, 0.04, 0.035, 0.033, 0.032);                               // bust
+  C('neck', 'core', 0.022, 0, -0.01, -0.002, 0, 0.052, 0.008, f ? 0.025 : 0.029, f ? 0.022 : 0.026);
+  // head: a smooth, featureless mannequin egg with a soft nose ridge and chin (no ears, brows or lips)
+  E('head', 'core', 0.03, 0, 0.074, -0.004, f ? 0.043 : 0.045, f ? 0.059 : 0.061, f ? 0.052 : 0.054);                                  // cranium
+  E('head', 'core', 0.035, 0, 0.048, 0.018, f ? 0.035 : 0.038, f ? 0.05 : 0.053, f ? 0.035 : 0.037);                                    // face plane
+  E('head', 'core', 0.025, 0, 0.02, 0.026, f ? 0.023 : 0.028, f ? 0.02 : 0.023, f ? 0.021 : 0.023);                                     // jaw / chin
+  C('head', 'core', 0.012, 0, 0.07, 0.049, 0, 0.05, 0.058, 0.004, 0.0065);                                                              // nose ridge
   // arms
   for (const [S, s] of [['L', 1], ['R', -1]]) {
     const g = 'arm' + S;
@@ -67,6 +65,13 @@ function bodySpec(f) {
     E('foot' + S, g, 0.015, 0, -0.021, -0.012, 0.021, 0.02, 0.024);                                                                     // heel
     E('foot' + S, g, 0.02, 0, -0.025, 0.046, f ? 0.024 : 0.027, f ? 0.016 : 0.017, f ? 0.064 : 0.069);                                 // foot
     E('foot' + S, g, 0.015, 0, -0.029, 0.1, f ? 0.025 : 0.028, 0.012, 0.026);                                                           // toes
+  }
+  // display-mannequin finish: slimmer limbs and wider blends, so muscles and joints read as one sleek surface
+  for (const q of P) {
+    if (q.g === 'core') { q.k *= 1.35; continue; }
+    const hf = /^(hand|foot)/.test(q.bone), sc = hf ? 0.97 : 0.9;
+    q.k *= hf ? 1.3 : 2.0;
+    if (q.t === 'E') { q.p[3] *= sc; q.p[5] *= sc; if (!hf) q.p[4] *= 1.05; } else { q.p[6] *= sc; q.p[7] *= sc; }
   }
   return P;
 }
@@ -260,19 +265,7 @@ const W = 0.0035;
 const step = (v, e) => Math.min(1, Math.max(0, (v - e) / (2 * W) + 0.5));   // 0 below the edge, 1 above
 function zoneOf(bone, x, y, z, f) {
   switch (bone) {
-    case 'head': {
-      const ax = Math.abs(x);
-      if (z > 0.04 && ax > 0.006 && ax < 0.032) {                                   // brows: a soft arch
-        const by = 0.0815 + 0.004 * Math.sin((ax - 0.006) / 0.026 * Math.PI) - (ax - 0.006) * 0.08;
-        const d = Math.abs(y - by);
-        if (d < 0.0055) return [0, 4, Math.min(1, (0.0055 - d) / 0.003)];
-      }
-      if (z > 0.038 && ax < 0.017 && y > 0.022 && y < 0.037) {                      // lips
-        const e = Math.min((0.017 - ax) / 0.004, (y - 0.022) / 0.003, (0.037 - y) / 0.003, 1);
-        return [0, 5, Math.max(0, e) * 0.85];
-      }
-      return [0, 0, 0];
-    }
+    case 'head': return [0, 0, 0];   // featureless: no painted brows or lips
     case 'neck': return [1, 0, step(y, f ? -0.006 : 0.004)];
     case 'spine': {
       // spine frame: waistband at y ~ 0.008, neckline at the top of the chest (~0.25 up)

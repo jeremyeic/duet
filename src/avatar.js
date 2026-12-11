@@ -33,6 +33,10 @@ function parseBody(buf) {
   for (let i = 0; i < n * 4; i++) skw[i] = sw[i] / 255;
   return { pos, nrm, skinIndex: new Uint16Array(si), skinWeight: skw, zone, idx };
 }
+export const mannequinTint = c => {   // keep the person's hue, as a light, clean satin colour
+  const hsl = new THREE.Color(c).getHSL({});
+  return '#' + new THREE.Color().setHSL(hsl.h, Math.max(0.5, hsl.s * 0.8), 0.66).getHexString();
+};
 const scaled = new Map();
 function bakedGeometry(build, H) {
   const key = build + '|' + H.toFixed(4);
@@ -61,7 +65,8 @@ export function buildAvatar(person, look = {}) {
   g.setIndex(geo.getIndex()); g.boundingSphere = geo.boundingSphere;
   g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(geo.getAttribute('position').count * 3), 3));
   const dressed = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, metalness: 0 });
-  const plain = new THREE.MeshPhysicalMaterial({ color: person.color, roughness: 0.38, clearcoat: 0.55, clearcoatRoughness: 0.35, sheen: 0.3, sheenColor: new THREE.Color('#ffffff') });
+  // satin display-mannequin finish: a pale tint of the person's colour with a soft clear coat
+  const plain = new THREE.MeshPhysicalMaterial({ color: mannequinTint(person.color), roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.18, sheen: 0.25, sheenRoughness: 0.5, sheenColor: new THREE.Color('#ffffff') });
   const mesh = new THREE.SkinnedMesh(g, dressed);
   mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false;
   object.add(mesh);
@@ -79,11 +84,12 @@ export function buildAvatar(person, look = {}) {
     ca.needsUpdate = true;
     const mannequin = L.style === 'mannequin';
     mesh.material = mannequin ? plain : dressed;
-    if (hair) fig.bones.head.remove(hair);
-    hair = new THREE.Mesh(sculptHair(fig.d.H, L.hairStyle), hairMat);
-    hair.castShadow = true;
-    hairMat.color.set(mannequin ? new THREE.Color(person.color).multiplyScalar(0.8) : L.hair);
-    fig.bones.head.add(hair);
+    if (hair) { fig.bones.head.remove(hair); hair = null; }
+    if (!mannequin) {   // mannequins are bald and faceless, like display forms
+      hair = new THREE.Mesh(sculptHair(fig.d.H, L.hairStyle), hairMat);
+      hair.castShadow = true; hairMat.color.set(L.hair);
+      fig.bones.head.add(hair);
+    }
   };
   fig.setLook(look);
   fig.material = dressed;

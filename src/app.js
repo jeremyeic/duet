@@ -11,7 +11,8 @@ const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
 let saved = new Set(load(LS.saved, []));
 let people = load(LS.people, null) || { him: { name: PEOPLE.him.name, heightIn: PEOPLE.him.heightIn }, her: { name: PEOPLE.her.name, heightIn: PEOPLE.her.heightIn } };
-let looks = load(LS.looks, null) || { style: 'dressed', him: {}, her: {} };
+let looks = load(LS.looks, null) || { v: 2, style: 'mannequin', him: {}, her: {} };
+if (!looks.v) looks = { ...looks, v: 2, style: 'mannequin' };   // mannequin became the default look
 const fullLooks = () => ({ him: { ...LOOKS.him, ...looks.him, style: looks.style }, her: { ...LOOKS.her, ...looks.her, style: looks.style } });
 const personColor = id => looks.style === 'mannequin' ? fullPeople()[id].color : fullLooks()[id].top;
 const STAGE = () => ({ avatar: 'sculpt', looks: fullLooks() });
@@ -348,7 +349,7 @@ $('#settings').addEventListener('change', e => { if (e.target.matches('.hs')) { 
 $('#btn-settings').addEventListener('click', openSettings);
 $('#s-close').addEventListener('click', () => ($('#settings').hidden = true));
 $('#s-done').addEventListener('click', applySettings);
-$('#s-reset').addEventListener('click', () => { localStorage.removeItem(LS.people); localStorage.removeItem(LS.looks); looks = { style: 'dressed', him: {}, her: {} }; people = { him: { name: PEOPLE.him.name, heightIn: PEOPLE.him.heightIn }, her: { name: PEOPLE.her.name, heightIn: PEOPLE.her.heightIn } }; openSettings(); });
+$('#s-reset').addEventListener('click', () => { localStorage.removeItem(LS.people); localStorage.removeItem(LS.looks); looks = { v: 2, style: 'mannequin', him: {}, her: {} }; people = { him: { name: PEOPLE.him.name, heightIn: PEOPLE.him.heightIn }, her: { name: PEOPLE.her.name, heightIn: PEOPLE.her.heightIn } }; openSettings(); });
 
 // ------------------------------------------------------------ boot
 await preloadAvatars();

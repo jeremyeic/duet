@@ -28,6 +28,25 @@ function buildProp(p) {
   return g;
 }
 
+// a soft photo-studio environment (warm gradient + two softboxes) so satin surfaces get gentle highlights
+let envCache = null;
+function studioEnv(renderer) {
+  if (envCache) return envCache;
+  const env = new THREE.Scene();
+  const sky = new THREE.SphereGeometry(10, 32, 16), col = [], pos = sky.getAttribute('position');
+  const top = new THREE.Color('#fffaf4'), bot = new THREE.Color('#a8988a'), c = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) { c.copy(bot).lerp(top, THREE.MathUtils.smoothstep(pos.getY(i), -6, 8)); col.push(c.r, c.g, c.b); }
+  sky.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  env.add(new THREE.Mesh(sky, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
+  for (const [x, y, z, w, h, k] of [[5, 5, 6, 5, 4, 3.2], [-6, 3, -4, 3, 5, 1.6]]) {
+    const box = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffffff').multiplyScalar(k), side: THREE.DoubleSide }));
+    box.position.set(x, y, z); box.lookAt(0, 1, 0); env.add(box);
+  }
+  const pm = new THREE.PMREMGenerator(renderer);
+  envCache = pm.fromScene(env, 0.04).texture; pm.dispose();
+  return envCache;
+}
+
 export function createStage(canvas, opts = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: !!opts.preserve });
   renderer.setPixelRatio(opts.pixelRatio || Math.min(2, window.devicePixelRatio || 1));
@@ -37,7 +56,8 @@ export function createStage(canvas, opts = {}) {
   renderer.setClearColor(0x000000, 0);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(opts.fov || 30, 1, 0.05, 60);
-  scene.add(new THREE.HemisphereLight('#fff8f0', '#b9a99a', 1.5));
+  scene.environment = studioEnv(renderer); scene.environmentIntensity = 0.4;
+  scene.add(new THREE.HemisphereLight('#fff8f0', '#a8968a', 0.9));
   const key = new THREE.DirectionalLight('#fff4e8', 2.2); key.position.set(2.5, 5, 4); key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 0.5, far: 15 }); key.shadow.radius = 6; key.shadow.bias = -0.0004;
   scene.add(key);

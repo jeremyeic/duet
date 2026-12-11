@@ -16,7 +16,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=ROOT))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-url = f'http://127.0.0.1:{srv.server_port}/tools/lab.html?file={file}' + (f'&only={only}' if only else '') + ('&mirror=1' if '--mirror' in sys.argv else '') + ('&big=1' if '--big' in sys.argv else '') + ('&avatar=sculpt' if '--sculpt' in sys.argv else '') + ('&one=1' if '--one' in sys.argv else '')
+url = f'http://127.0.0.1:{srv.server_port}/tools/lab.html?file={file}' + (f'&only={only}' if only else '') + ('&mirror=1' if '--mirror' in sys.argv else '') + ('&big=1' if '--big' in sys.argv else '') + ('&avatar=sculpt' if '--sculpt' in sys.argv else '') + ('&one=1' if '--one' in sys.argv else '') + ('&style=dressed' if '--dressed' in sys.argv else '')
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'])
     pg = b.new_page(viewport={'width': 1180, 'height': 900})
