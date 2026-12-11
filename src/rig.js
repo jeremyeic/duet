@@ -57,6 +57,7 @@ const GROUND_PTS = [
   ['shinL', 0, 0, 0.026], ['shinR', 0, 0, 0.026], ['shinL', 0, -0.12, -0.03], ['shinR', 0, -0.12, -0.03],
   ['body', 0.045, -0.06, -0.03], ['body', -0.045, -0.06, -0.03], ['body', 0.05, -0.02, -0.072], ['body', -0.05, -0.02, -0.072],
   ['body', 0.1, 0, 0], ['body', -0.1, 0, 0],
+  ['body', 0.05, -0.02, 0.07], ['body', -0.05, -0.02, 0.07], ['spine', 0, 0.035, 0.06],
   ['chest', 0, 0.07, -0.07], ['chest', 0, 0.07, 0.072], ['chest', 0.1, 0.07, 0], ['chest', -0.1, 0.07, 0],
   ['head', 0, 0.07, -0.055], ['head', 0, 0.07, 0.055], ['head', 0.045, 0.065, 0], ['head', -0.045, 0.065, 0], ['head', 0, 0.13, 0],
   ['farmL', 0, 0, 0], ['farmR', 0, 0, 0], ['handL', 0, -0.05, 0], ['handR', 0, -0.05, 0],
@@ -221,22 +222,27 @@ function lookAt(fig, Tw, tilt) {
 export function applyPose(figs, pose) {
   const ids = Object.keys(figs).filter(k => pose[k]);
   for (const id of ids) applyFK(figs[id], pose[id]);
-  // ground
-  for (const id of ids) {
+  // ground (a figure sitting on the other person's lap goes after that person)
+  const order = [...ids].sort((a, b) => (typeof pose[a].seat === 'string') - (typeof pose[b].seat === 'string'));
+  for (const id of order) {
     const f = figs[id], sp = pose[id];
     f.root.updateMatrixWorld(true);
     if (typeof sp.y === 'number') { f.root.position.y = sp.y; continue; }
-    if (typeof sp.seat === 'number') {
+    if (sp.seat !== undefined) {
       const H = f.d.H;
       const sb = Math.min(f.bones.body.localToWorld(V(0.045 * H, -0.06 * H, -0.03 * H)).y,
         f.bones.body.localToWorld(V(-0.045 * H, -0.06 * H, -0.03 * H)).y);
-      f.root.position.y += sp.seat - sb;
+      let h = sp.seat;
+      if (typeof h === 'string') { figs[h.split('.')[0]].root.updateMatrixWorld(true); h = target(figs, f, h).y; }
+      f.root.position.y += h - sb;
+      f.root.updateMatrixWorld(true);
       continue;
     }
     // ground on everything except IK hands (they follow), unless told otherwise
     let low = Infinity;
     for (const p of samplePoints(f)) low = Math.min(low, p.y);
     f.root.position.y -= low - (sp.lift || 0);
+    f.root.updateMatrixWorld(true);
   }
   for (const id of ids) figs[id].root.updateMatrixWorld(true);
   // heads first, so a hand reaching for a face finds it where it will end up

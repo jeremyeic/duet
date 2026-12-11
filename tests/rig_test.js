@@ -19,19 +19,21 @@ for (const p of POSES) {
   ok(p.name && p.name.length <= 24, tag + ': name');
   ok(Array.isArray(p.cats) && p.cats.length && p.cats.every(c => cats.has(c)), tag + ': cats ' + p.cats);
   ok(Array.isArray(p.tips) && p.tips.length >= 2, tag + ': tips');
-  ok(p.him && p.her, tag + ': both figures');
+  const who = ['him', 'her'].filter(id => p[id]);
+  ok(who.length >= 1, tag + ': at least one figure');
+  if (who.length === 1) ok(!JSON.stringify(p[who[0]]).includes(who[0] === 'him' ? 'her.' : 'him.'), tag + ': solo pose refers only to itself');
   for (const pose of [p, R.mirrorPose(p)]) {
     try { R.applyPose(figs, pose); } catch (e) { ok(false, tag + ': ' + e.message); continue; }
     for (const e of R.contactErrors(figs, pose)) ok(e.err < 0.03, `${tag}${pose === p ? '' : ' (mirrored)'}: ${e.who}.arm${e.arm} -> ${e.to} misses by ${(e.err * 100).toFixed(1)}cm`);
-    for (const id of ['him', 'her']) {
+    for (const id of ['him', 'her'].filter(i => pose[i])) {
       const sp = pose[id], low = R.lowestPoint(figs[id]);
       if (sp.y === undefined && sp.seat === undefined) ok(Math.abs(low - (sp.lift || 0)) < 0.005, `${tag}: ${id} grounded (${low.toFixed(3)})`);
-      else ok(low > -0.015, `${tag}: ${id} not below the floor (${low.toFixed(3)})`);
+      else if (typeof sp.seat !== 'string') ok(low > -0.015, `${tag}: ${id} not below the floor (${low.toFixed(3)})`);
     }
   }
   // the mirror of the mirror is the pose
-  const mm = R.mirrorPose(R.mirrorPose(p)); R.applyPose(figs, p); const a = R.anchorPos(figs.him, 'handL').toArray();
-  R.applyPose(figs, mm); const b = R.anchorPos(figs.him, 'handL').toArray();
+  const mm = R.mirrorPose(R.mirrorPose(p)); const w0 = who[0]; R.applyPose(figs, p); const a = R.anchorPos(figs[w0], 'handL').toArray();
+  R.applyPose(figs, mm); const b = R.anchorPos(figs[w0], 'handL').toArray();
   ok(a.every((v, i) => Math.abs(v - b[i]) < 1e-6), tag + ': mirror twice is identity');
 }
 print(`${n - fails}/${n} passed, ${POSES.length} poses`);

@@ -16,7 +16,9 @@ A pose is a plain object in one of the files in `src/poses/`. Each file does `ex
 }
 ```
 
-CATEGORIES: `standing`, `close` (embraces), `kiss`, `romantic`, `classic`, `walking`, `sitting`, `lying`, `playful`, `lifts`, `candid`.
+CATEGORIES: `standing`, `close` (embraces), `kiss`, `romantic`, `classic`, `walking`, `sitting`, `lying`, `playful`, `lifts`, `candid`, `portrait`, `leaning` (against a wall, rail or tree).
+
+**Solo poses** have only `him` or only `her`, never both, and they can't refer to the other person's anchors. Write them for that specific person. His solo poses lean on masculine portrait posing (weight on the back foot, hands in pockets, lean on a wall, a strong stance). Hers can use feminine posing (weight on one hip, a soft bent knee, hands touching hair or collar, a look over the shoulder). Both should look natural, never like catalogue stiffness. In tips, call the person "you".
 
 ## Figure spec
 
@@ -34,11 +36,13 @@ All angles are in degrees, and every field is optional. A figure faces +Z, its *
 | `armL / armR: {to: 'her.waistR', off: [x,y,z], pole: [x,y,z]}` | IK arm: the palm lands on the anchor, plus an optional **world** offset in m. `pole` is where the elbow points, in the figure's own frame with **x = outward** for either arm. The default is `[0.35,-1,-0.45]` (down, back, a bit out). Use `[0.3,0.2,-1]` for an elbow back and level (an arm around a back), and `[1,0,0]` for an elbow out to the side |
 | `legL / legR: {fwd, side, knee, foot, twist, toeOut}` | `fwd` + swings the thigh forward (90 = horizontal, sitting), and - swings it back. `side` + moves it outward. `knee` + bends the shin backward (0 to 150). `foot` + points the toes. `toeOut` + turns the toes outward |
 | `legL / legR: {spread}` | `spread` + turns a **raised** thigh outward about the vertical, after `fwd`. Use it for straddles, cross-legged sitting and legs wrapped around a waist, for example `fwd: 80, spread: 40, knee: 120`. On a hanging thigh it only rolls the leg |
-| `seat: 0.45` | sits the sit-bones on that height (use with a bench, box or step prop) |
+| `seat: 0.45` | sits the sit-bones on that height (use with a bench, box or step prop). `seat: 'him.lapL'` sits on an anchor of the other figure, such as his thigh |
 | `y: 1.2` | fixes the hip height in m (lifts and piggybacks). This skips auto-grounding |
 | `lift: 0.1` | after auto-grounding, raises the figure by this much (tiptoes, a jump) |
 
 The foot turns with the shin. To keep a foot flat on the floor, set `foot` to about `fwd - knee`. For a seated leg with `fwd: 80, knee: 58`, that means `foot: 22`.
+
+For knees-up sitting on the ground, use `fwd` 115–120 with `knee` 122–130. A low `fwd` with a big `knee` makes a squat.
 
 When neither `seat` nor `y` is set, each figure is **auto-grounded**: its lowest point (heels, toes, knees, bottom, back, head, hands) is put on y = 0. That makes kneeling, lying and sitting on the ground work for free.
 
@@ -50,6 +54,14 @@ Solve order:
 5. Heads that look at an arm or hand anchor aim again
 
 So an IK hand can target any anchor on either figure, including the other person's hand when that arm is FK. Don't make both hands of a hand-hold IK to each other: make one FK and point the other at it. A figure's own anchors work too: `self.lapR`, `self.hipL`.
+
+## Lessons from the first 51 poses
+
+- At kissing or nose-to-nose distance, `look` aims from eye level and over-nods. Use explicit `nod/turn/tilt` for kisses.
+- For an arm around someone's back, a pole like `[0.3, 0.2, -1]` keeps the elbow back and level. Hands on a partner's waist work with the default pole.
+- Lifts and carries: set her `y` (hip height). Her arms can IK to his `nape` or `shoulderL/R`, and his arms to her `upperBack`, `kneeL/R`, `seatL/R` or `thighL/R`.
+- Check the straight-on front view as well as the pose's own `view`. Heads hiding behind heads read badly.
+- `src/poses/standing.js`, `playful.js` and `seated.js` are good examples: read a few before you write.
 
 ## Anchors
 
