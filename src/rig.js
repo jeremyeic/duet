@@ -10,7 +10,7 @@ export const INCH = 0.0254;
 // The two of you.  Heights in inches (6'1" and 5'8").  Change them in Settings; everything rescales.
 export const PEOPLE = {
   him: { id: 'him', name: 'Him', heightIn: 73, build: 'm', color: '#6f98a3' },
-  her: { id: 'her', name: 'Her', heightIn: 68, build: 'f', color: '#e2a27e' },
+  her: { id: 'her', name: 'Her', heightIn: 68, build: 'f', color: '#b4563f' },
 };
 
 // Proportions as fractions of standing height H.
@@ -66,7 +66,7 @@ const GROUND_PTS = [
 // ---------------------------------------------------------------- skeleton
 export function buildSkeleton(person) {
   const d = dims(person);
-  const g = (name, parent, x, y, z) => { const o = new THREE.Group(); o.name = name; o.position.set(x, y, z); if (parent) parent.add(o); return o; };
+  const g = (name, parent, x, y, z) => { const o = new THREE.Bone(); o.name = name; o.position.set(x, y, z); if (parent) parent.add(o); return o; };
   const root = g('root', null, 0, d.hip, 0);
   const b = { root };
   b.body = g('body', root, 0, 0, 0);
@@ -155,7 +155,7 @@ export function anchorPos(fig, name, out = new THREE.Vector3()) {
 }
 export const ANCHOR_NAMES = Object.keys(ANCHORS);
 
-function samplePoints(fig) {
+export function samplePoints(fig) {
   const H = fig.d.H, out = [];
   for (const [bone, x, y, z] of GROUND_PTS) out.push(fig.bones[bone].localToWorld(V(x * H, y * H, z * H)));
   return out;
@@ -281,6 +281,12 @@ export function contactErrors(figs, pose) {
     }
   }
   return out;
+}
+
+// a box around the body (for camera framing), from the sampled surface points
+export function figureBounds(fig, box = new THREE.Box3()) {
+  for (const p of samplePoints(fig)) box.expandByPoint(p);
+  return box.expandByScalar(0.035 * fig.d.H);
 }
 
 export function lowestPoint(fig) {

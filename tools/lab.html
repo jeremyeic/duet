@@ -12,6 +12,9 @@
 <script type="module">
 import { createStage } from '../src/stage.js';
 import { contactErrors, lowestPoint, mirrorPose } from '../src/rig.js';
+import { preloadAvatars } from '../src/avatar.js';
+if (q0().get('avatar') === 'sculpt') await preloadAvatars();
+function q0() { return new URLSearchParams(location.search); }
 const q = new URLSearchParams(location.search);
 const file = q.get('file') || 'all';
 const only = q.get('only');
@@ -20,7 +23,9 @@ let poses = mod.default || mod.POSES;
 if (only) poses = poses.filter(p => only.split(',').includes(p.id));
 if (q.has('mirror')) poses = poses.map(mirrorPose);
 const cv = document.createElement('canvas'); cv.width = 360; cv.height = 480;
-const st = createStage(cv, { preserve: true, pixelRatio: 1 });
+const t0 = performance.now();
+const st = createStage(cv, { preserve: true, pixelRatio: 1, avatar: q.get('avatar') || 'mannequin' });
+console.log('stage built in', Math.round(performance.now() - t0), 'ms');
 st.resize(360, 480);
 const out = document.getElementById('out');
 if (q.has('big')) { document.body.style.setProperty('--w', '270px'); }

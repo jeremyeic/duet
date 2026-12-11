@@ -35,8 +35,8 @@ with sync_playwright() as p:
     pg.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
     pg.goto(URL)
     pg.wait_for_selector('.card')
-    n = pg.evaluate('DUET.POSES.length')
-    check('all poses listed', pg.locator('.card').count() == n, n)
+    n = pg.evaluate('DUET.POSES.filter(p => p.him && p.her).length')
+    check('all couple poses listed under Together', pg.locator('.card').count() == n, n)
     pg.wait_for_function('document.querySelectorAll(".card img.ready").length >= 4', timeout=30000)
     check('thumbnails render', pg.locator('.card img.ready').count() >= 4)
     blank = pg.evaluate('''() => { const im = document.querySelector('.card img.ready'); const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
@@ -55,6 +55,16 @@ with sync_playwright() as p:
         chip.click(); names = pg.evaluate('DUET.state.list.every(p => p.cats.includes("sitting"))')
         check('category chip filters', names and pg.locator('.card').count() > 0)
     pg.locator('.chip[data-cat="all"]').click()
+
+    # who filter: solo poses for each of them
+    for who in ('him', 'her'):
+        seg = pg.locator(f'#seg [data-who="{who}"]')
+        if seg.count():
+            seg.click()
+            ok_solo = pg.evaluate(f'DUET.state.list.length > 0 && DUET.state.list.every(p => p.{who} && !p.{"her" if who == "him" else "him"})')
+            check(f'{who} filter shows only his/her solo poses', ok_solo)
+            if who == 'her': shot(pg, '01b-solo-her')
+    pg.locator('#seg [data-who="us"]').click()
 
     # save, persists across reload, saved chip
     first = pg.locator('.card').first; fid = first.get_attribute('data-id')
@@ -101,6 +111,12 @@ with sync_playwright() as p:
         shot(pg, '03-camera')
         pg.click('#cam-snap'); pg.wait_for_selector('#cam-last:not([hidden])', timeout=5000)
         check('shutter makes a photo', pg.locator('#cam-last').get_attribute('href').startswith('blob:'))
+        pg.click('#cam-timer'); pg.click('#cam-grid')
+        check('grid shows', pg.locator('#cam-gridlines').is_visible())
+        pg.click('#cam-snap'); pg.wait_for_timeout(1200)
+        check('timer counts down', pg.locator('#cam-count').is_visible())
+        pg.wait_for_function('document.querySelector("#cam-n").textContent === "4"', timeout=9000)
+        check('timer takes a burst of 3', pg.text_content('#cam-n') == '4')
         pg.click('#cam-next'); check('next pose in camera', pg.text_content('#cam-name') != name1)
         pg.click('#cam-close'); check('camera closes and stops', pg.evaluate('document.querySelector("#cam").hidden'))
     pg.click('#d-back'); check('detail closes', pg.locator('#detail').is_hidden())
@@ -109,11 +125,15 @@ with sync_playwright() as p:
     pg.click('#btn-settings')
     pg.select_option('.person[data-id="him"] .in', '3')
     pg.fill('.person[data-id="her"] .nm', 'Mia')
+    pg.locator('.looks[data-id="her"] .sw-row[data-k="top"] .sw').nth(2).click()
+    check('look swatch selects', 'on' in pg.locator('.looks[data-id="her"] .sw-row[data-k="top"] .sw').nth(2).get_attribute('class'))
     pg.click('#s-done')
     sub = pg.text_content('#sub')
     check('settings update names and heights', 'Mia' in sub and '6′3″' in sub, sub)
+    pg.wait_for_function('document.querySelectorAll(".card img.ready").length >= 4', timeout=30000)
+    check('thumbnails re-render with the new look', pg.locator('.card img.ready').count() >= 4)
     pg.reload(); pg.wait_for_selector('.card')
-    check('settings persist', 'Mia' in pg.text_content('#sub'))
+    check('settings persist', 'Mia' in pg.text_content('#sub') and pg.evaluate('JSON.parse(localStorage["duet.looks"]).her.top') is not None)
     pg.click('#btn-settings'); pg.click('#s-reset'); pg.click('#s-done')
     check('reset to real heights', '6′1″' in pg.text_content('#sub') and '5′8″' in pg.text_content('#sub'))
 

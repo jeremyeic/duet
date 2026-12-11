@@ -2,7 +2,8 @@
 // or into thumbnails (one shared WebGL context for the whole grid - iPhone caps contexts).
 import * as THREE from '../three.module.min.js';
 import { buildMannequin } from './mannequin.js';
-import { applyPose, PEOPLE } from './rig.js';
+import { buildAvatar } from './avatar.js';
+import { applyPose, PEOPLE, figureBounds } from './rig.js';
 
 const PROP_MAT = new THREE.MeshStandardMaterial({ color: '#efe6da', roughness: 0.85 });
 const PROP_MAT2 = new THREE.MeshStandardMaterial({ color: '#d9cbb8', roughness: 0.9 });
@@ -46,23 +47,28 @@ export function createStage(canvas, opts = {}) {
 
   let people = { him: { ...PEOPLE.him }, her: { ...PEOPLE.her } };
   let figs = {};
+  let looks = opts.looks || { him: {}, her: {} };
   const propGroup = new THREE.Group(); scene.add(propGroup);
   function build() {
-    for (const id in figs) scene.remove(figs[id].root);
+    for (const id in figs) scene.remove(figs[id].object || figs[id].root);
     figs = {};
-    for (const id of ['him', 'her']) { figs[id] = buildMannequin(people[id]); scene.add(figs[id].root); }
+    for (const id of ['him', 'her']) {
+      figs[id] = opts.avatar === 'sculpt' ? buildAvatar(people[id], looks[id]) : buildMannequin(people[id]);
+      scene.add(figs[id].object || figs[id].root);
+    }
   }
   build();
 
   let current = null;
   const stage = {
     renderer, scene, camera, get figs() { return figs; },
+    setLooks(l) { looks = l; for (const id in figs) figs[id].setLook?.(l[id] || {}); },
     setPeople(p) { people = { him: { ...PEOPLE.him, ...p.him }, her: { ...PEOPLE.her, ...p.her } }; build(); if (current) stage.setPose(current); },
     // camera overlay: no floor shadow (the canvas itself is faded with CSS, so no see-through joints)
     setGhost(on) { ground.visible = !on; },
     setPose(pose) {
       current = pose;
-      for (const id of ['him', 'her']) figs[id].root.visible = !!pose[id];
+      for (const id of ['him', 'her']) (figs[id].object || figs[id].root).visible = !!pose[id];
       applyPose(figs, pose);
       propGroup.clear();
       for (const p of pose.props || []) propGroup.add(buildProp(p));
@@ -71,7 +77,7 @@ export function createStage(canvas, opts = {}) {
     // bounding box of what's on stage
     bounds() {
       const b = new THREE.Box3();
-      for (const id in figs) if (figs[id].root.visible) b.expandByObject(figs[id].root);
+      for (const id in figs) if ((figs[id].object || figs[id].root).visible) figureBounds(figs[id], b);
       for (const c of propGroup.children) if (c.userData.frame !== false) b.expandByObject(c);
       return b;
     },
