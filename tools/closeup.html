@@ -8,7 +8,7 @@ import { createStage } from '../src/stage.js';
 import { preloadAvatars } from '../src/avatar.js';
 const q = new URLSearchParams(location.search), W = +q.get('w') || 900, H = +q.get('h') || 1200;
 await preloadAvatars();
-const POSES = (await import('../src/poses/' + (q.get('file') || 'seed') + '.js')).default;
+const POSES = q.get('file') ? (await import('../src/poses/' + q.get('file') + '.js')).default : (await import('../src/poses/index.js')).POSES;
 const cv = document.getElementById('c'); cv.width = W; cv.height = H;
 const style = q.get('style') || 'mannequin';
 const st = createStage(cv, { preserve: true, pixelRatio: 1, avatar: 'sculpt', looks: { him: { style }, her: { style } } });

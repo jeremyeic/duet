@@ -77,7 +77,7 @@ export default [
     id: 'upside-down-kiss', name: 'Upside-Down Kiss', cats: ['lying', 'kiss', 'romantic'], tags: ['spider-man kiss', 'grass', 'beach', 'playful', 'blanket', 'iconic'],
     view: { yaw: 80, pitch: 8 },
     tips: ['She lies on her back; he lies on his stomach above her head, propped on his elbows.', 'He cups her face and leans down for an upside-down kiss; she reaches up behind his neck.', 'Get low and shoot from the side so both profiles line up.'],
-    him: { x: 0, z: -1.0, y: 0.136, pitch: 90, spine: { bend: -22 }, head: { nod: 30 }, armL: { to: 'her.cheekL', pole: [1, -0.4, 0] }, armR: { to: 'her.cheekR', pole: [1, -0.4, 0] }, legL: { knee: 20 }, legR: { knee: 40 } },
+    him: { x: 0, z: -1.0, y: 0.154, pitch: 90, spine: { bend: -22 }, head: { nod: 30 }, armL: { to: 'her.cheekL', pole: [1, -0.4, 0] }, armR: { to: 'her.cheekR', pole: [1, -0.4, 0] }, legL: { knee: 20 }, legR: { knee: 40 } },
     her: { x: 0, z: 0.35, pitch: -90, head: { nod: -20 }, armR: { to: 'him.nape', pole: [1, -0.2, 0.3] }, armL: { to: 'self.belly', pole: [1, -0.3, 0] }, legL: { fwd: 40, knee: 80, foot: 50 }, legR: { side: 3 } },
   },
   {

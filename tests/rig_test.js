@@ -32,7 +32,7 @@ for (const p of POSES) {
     }
   }
   // the mirror of the mirror is the pose
-  const mm = R.mirrorPose(R.mirrorPose(p)); const w0 = who[0]; R.applyPose(figs, p); const a = R.anchorPos(figs[w0], 'handL').toArray();
+  const mm = { ...R.mirrorPose(R.mirrorPose(p)), settle: false }; const w0 = who[0]; R.applyPose(figs, { ...p, settle: false }); const a = R.anchorPos(figs[w0], 'handL').toArray();
   R.applyPose(figs, mm); const b = R.anchorPos(figs[w0], 'handL').toArray();
   ok(a.every((v, i) => Math.abs(v - b[i]) < 1e-6), tag + ': mirror twice is identity');
 }

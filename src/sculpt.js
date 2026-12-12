@@ -188,7 +188,7 @@ function refine(sdf, pos, eps) {
 // ---------------------------------------------------------------- body mesh, built once per (build, height) and shared
 const cache = new Map();
 const BONE_NAMES = ['root', 'body', 'spine', 'chest', 'neck', 'head', 'uarmL', 'farmL', 'handL', 'uarmR', 'farmR', 'handR', 'thighL', 'shinL', 'footL', 'thighR', 'shinR', 'footR'];
-export { BONE_NAMES };
+export { BONE_NAMES, bodySpec, sdEllipsoid, sdCone, smin };
 
 // fig: a skeleton already in its bind pose (world matrices current).  Returns geometry with skinIndex/skinWeight and a 'zone' per vertex.
 export function sculptBody(fig, key) {

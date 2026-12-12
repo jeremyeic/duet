@@ -77,6 +77,22 @@ So an IK hand can target any anchor on either figure, including the other person
 - **Stairs:** with 0.3 m treads, a foot one step down sits about 0.75 m in front of the pelvis. Seat people with their feet two steps down, or make the lower step deeper.
 - **Hands on a back:** target `upperBack` with offsets instead of `shoulderBlade`, which renders as small spiky shapes.
 
+## Collisions and arm settling
+
+- **The rig settles every IK arm.** After the normal IK it swings the elbow around the shoulder-to-hand line to clear both bodies and the floor, then lifts the palm (up to 2.5 cm) out of the surface it rests on.
+  - The authored `pole` is the starting point, and settling only moves it when the arm passes through something.
+  - Set `settle: false` at the top level of a pose to turn settling off.
+- **Check intersections** with `jsc -m tools/collide_report.js -- 3 file:<batch>` or `-- 3 id,id`.
+  - It measures how deep each body part sinks into the other person or into its own limbs, in cm, against the real sculpted shapes.
+  - The goal is no hits over 3 cm. A hand resting on whatever it's aimed at (`to`) may sink up to 4 cm.
+  - Heads in a kiss and chests in a hug may touch, but must not merge more than 3 cm.
+- **Common fixes:**
+  - Move the people apart a few cm (`x`/`z`).
+  - Turn a head (`turn`/`tilt`) so faces meet cheek-side instead of nose into nose.
+  - Aim a hug hand at the side-back (`waistBackL`, `ribsL` + `off`) rather than the middle of the back.
+  - Open `spread`/`side` so legs don't cross through each other.
+  - Change FK arm angles that run through a chest.
+
 ## Anchors
 
 L/R names follow the figure's own left and right.

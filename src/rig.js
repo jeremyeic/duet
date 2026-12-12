@@ -4,6 +4,7 @@
 //
 // Frames: a figure faces +Z.  Its LEFT is +X.  Y is up.  Angles in the spec are degrees.
 import * as THREE from '../three.module.min.js';
+import { armDepth, bodyNormal, otherBodies } from './collide.js';
 
 export const INCH = 0.0254;
 
@@ -176,7 +177,7 @@ function target(figs, self, ref, off) {
 }
 
 // two-bone IK: put the palm of arm S on world point T, elbow toward the pole (figure-local, x = outward)
-function solveArmIK(fig, S, s, T, pole) {
+function solveArmIK(fig, S, s, T, pole, swing = 0) {
   const B = fig.bones, d = fig.d;
   fig.root.updateMatrixWorld(true);
   const Sw = B['uarm' + S].getWorldPosition(V(0, 0, 0));
@@ -190,6 +191,7 @@ function solveArmIK(fig, S, s, T, pole) {
   const p = V(pl[0] * s, pl[1], pl[2]).normalize().applyQuaternion(chestQ);
   p.sub(_v2.copy(u).multiplyScalar(p.dot(u)));
   if (p.lengthSq() < 1e-8) p.set(0, -1, 0); p.normalize();
+  if (swing) p.applyAxisAngle(u, swing * D2R);   // settle: swing the elbow around the shoulder-hand line
   const x = (a * a - bl * bl + dist * dist) / (2 * dist), h = Math.sqrt(Math.max(0, a * a - x * x));
   const E = Sw.clone().addScaledVector(u, x).addScaledVector(p, h);
   const Tc = Sw.clone().addScaledVector(u, dist);
@@ -217,6 +219,45 @@ function lookAt(fig, Tw, tilt) {
   turn = Math.max(-85, Math.min(85, turn)); nod = Math.max(-55, Math.min(60, nod));
   setHead(fig, nod, turn, tilt || 0);
 }
+
+const SETTLED = new WeakMap();
+const SWINGS = [15, -15, 30, -30, 45, -45, 60, -60, 80, -80, 100, -100, 125, -125];
+const HOLDS = /(hand|wrist)[LR]?$/;
+// Move one IK arm so it doesn't pass through a body: try swinging the elbow around the shoulder-hand line, then
+// lift the palm until it rests on the surface it targets instead of sinking in.
+function settleArm(figs, ids, k, solve) {
+  const fig = figs[k.id], others = otherBodies(figs, ids, k.id);
+  const depth = stride => armDepth(figs, ids, k.id, k.S, { stride, others });
+  const score = stride => { const d = depth(stride); return d.arm + Math.max(0, d.hand - 0.02); };
+  const base = score(1);
+  if (base > 0.012) {
+    let best = { sw: 0, sc: score(3) };
+    for (const sw of SWINGS) {
+      k.swing = sw; solve(k);
+      const sc = score(3) + Math.abs(sw) * 0.0001;   // prefer the authored elbow when it's close
+      if (sc < best.sc - 0.004) best = { sw, sc };
+      if (best.sc < 0.008) break;
+    }
+    k.swing = best.sw; solve(k);
+  }
+  const ref = k.a.to;
+  if (typeof ref !== 'string' || HOLDS.test(ref)) return;
+  const who = ref.includes('.') ? ref.split('.')[0] : 'self', tf = who === 'self' ? fig : figs[who];
+  if (!tf) return;
+  const { n } = bodyNormal(tf, T0of(figs, k), true);
+  const reachErr = () => anchorPos(fig, 'hand' + k.S).distanceTo(k.T);
+  const err0 = reachErr();
+  for (let i = 0; i < 3; i++) {
+    const d = depth(1).hand;
+    if (d < 0.014) break;
+    const room = 0.025 - k.push.length();
+    if (room <= 0.002) break;
+    k.push.addScaledVector(n, Math.min(room, d - 0.01)); solve(k);
+  }
+  // never lift a hand off its target: if lifting puts it out of reach, back off
+  while (k.push.lengthSq() > 1e-6 && reachErr() > Math.max(0.015, err0 + 0.004)) { k.push.multiplyScalar(0.5); if (k.push.length() < 0.003) k.push.set(0, 0, 0); solve(k); }
+}
+const T0of = (figs, k) => target(figs, figs[k.id], k.a.to, k.a.off);
 
 // Pose both figures.  figs: {him, her} skeletons.  pose: {him:{...}, her:{...}}
 export function applyPose(figs, pose) {
@@ -259,12 +300,23 @@ export function applyPose(figs, pose) {
   };
   heads(false);
   // IK arms, two passes so a hand that reaches for a hand that just moved still lands
-  for (let pass = 0; pass < 2; pass++) {
-    for (const id of ids) for (const [S, s] of [['L', 1], ['R', -1]]) {
-      const a = pose[id]['arm' + S];
-      if (a && a.to) { solveArmIK(figs[id], S, s, target(figs, figs[id], a.to, a.off), a.pole); figs[id].root.updateMatrixWorld(true); }
-    }
+  const ikArms = [];
+  for (const id of ids) for (const [S, s] of [['L', 1], ['R', -1]]) { const a = pose[id]['arm' + S]; if (a && a.to) ikArms.push({ id, S, s, a, swing: 0, push: V(0, 0, 0) }); }
+  const T0 = k => target(figs, figs[k.id], k.a.to, k.a.off);
+  const solve = k => { k.T = T0(k).add(k.push); solveArmIK(figs[k.id], k.S, k.s, k.T, k.a.pole, k.swing); figs[k.id].root.updateMatrixWorld(true); };
+  for (let pass = 0; pass < 2; pass++) for (const k of ikArms) solve(k);
+  // settle: swing elbows clear of both bodies and lift palms out of what they rest on
+  if (pose.settle !== false && ikArms.length) {
+    // settled elbows and palms depend only on the pose and the two heights, so work them out once
+    const key = ids.map(id => figs[id].d.H.toFixed(4) + figs[id].d.build).join('|');
+    let memo = SETTLED.get(pose); if (!memo) SETTLED.set(pose, memo = {});
+    const hit = memo[key];
+    if (hit) ikArms.forEach((k, i) => { k.swing = hit[i].swing; k.push.copy(hit[i].push); });
+    else { for (const k of ikArms) settleArm(figs, ids, k, solve); memo[key] = ikArms.map(k => ({ swing: k.swing, push: k.push.clone() })); }
+    for (const k of ikArms) solve(k);   // a hand holding a hand follows it
   }
+  for (const id of ids) figs[id].push = {};
+  for (const k of ikArms) figs[k.id].push[k.S] = k.push;
   // heads that watch a hand look again now the hands are placed
   heads(true);
 }
@@ -278,6 +330,7 @@ export function contactErrors(figs, pose) {
       const a = sp['arm' + S];
       if (!a || !a.to) continue;
       const T = target(figs, figs[id], a.to, a.off);
+      if (figs[id].push?.[S]) T.add(figs[id].push[S]);
       const P = anchorPos(figs[id], 'hand' + S);
       out.push({ who: id, arm: S, to: Array.isArray(a.to) ? 'point' : a.to, err: P.distanceTo(T) });
     }
