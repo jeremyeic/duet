@@ -63,7 +63,7 @@ export default [
     id: 'timer-jump', name: 'Timer Jump', cats: ['playful', 'candid'], tags: ['jump', 'self-timer', 'tripod', 'no photographer', 'beach', 'energy', 'laugh'],
     view: { yaw: 0, pitch: 0 },
     tips: ['Put the phone on a tripod with a self-timer burst, run in and jump together on three.', 'Inside arms around each other, outside arms up, knees kicked back.', 'It takes a few tries - laugh at the bad ones and keep the best frame.'],
-    him: { x: -0.2, z: 0, yaw: 10, y: 1.22, spine: { bend: -4 }, head: { nod: -10, turn: 6 }, armR: { el: 150, az: 10, bend: 15 }, armL: { to: 'her.shoulderL', pole: [0.1, 0.4, -1] }, legL: { fwd: 30, knee: 70, foot: 30 }, legR: { fwd: -20, knee: 90, foot: 40 } },
+    him: { x: -0.2, z: 0, yaw: 10, y: 1.22, spine: { bend: -4 }, head: { nod: -10, turn: 6 }, armR: { el: 150, az: 10, bend: 15 }, armL: { to: 'her.upperBack', off: [0.07, 0.05, -0.01], pole: [0.1, 0.4, -1] }, legL: { fwd: 30, knee: 70, foot: 30 }, legR: { fwd: -20, knee: 90, foot: 40 } },
     her: { x: 0.18, z: 0.03, yaw: -10, y: 1.17, head: { nod: -10, tilt: -6 }, armL: { el: 155, az: 10, bend: 15 }, armR: { to: 'him.waistBackL', pole: [0.3, -1, -0.6] }, legL: { fwd: -10, knee: 100, foot: 40 }, legR: { fwd: 20, knee: 110, foot: 40 } },
   },
   {
@@ -78,7 +78,7 @@ export default [
     view: { yaw: 20, pitch: 4 },
     tips: ['He has put his jacket around her shoulders and pulls it closed at her collar.', 'She holds his wrists and looks up at him, laughing.', 'Shoot from the side while you talk - on a cold day your breath in the air is a bonus.'],
     him: { x: -0.22, z: 0, yaw: 80, spine: { bend: 8 }, head: { look: 'her.face' }, armL: { to: 'her.chest', off: [0.02, 0.06, -0.06], pole: [0.5, -1, -0.3] }, armR: { to: 'her.chest', off: [0.02, 0.06, 0.06], pole: [0.5, -1, -0.3] }, legL: { side: 4 }, legR: { side: 4, fwd: -6 } },
-    her: { x: 0.19, z: 0.02, yaw: -100, head: { look: 'him.face', tilt: 6 }, armL: { to: 'him.wristR', off: [0, -0.02, 0.01], pole: [0.4, -1, 0] }, armR: { to: 'him.wristL', off: [0, -0.02, -0.01], pole: [0.4, -1, 0] }, legL: { fwd: 6, knee: 12 }, legR: { side: 3 } },
+    her: { x: 0.19, z: 0.02, yaw: -100, head: { look: 'him.face', tilt: 6 }, armL: { to: 'him.wristR', off: [0.01, -0.03, 0.01], pole: [0.4, -1, 0] }, armR: { to: 'him.wristL', off: [0.01, -0.03, -0.01], pole: [0.4, -1, 0] }, legL: { fwd: 6, knee: 12 }, legR: { side: 3 } },
   },
   {
     id: 'doorway-lean', name: 'Doorway Lean', cats: ['leaning', 'candid', 'romantic'], tags: ['doorway', 'door frame', 'home', 'city', 'chatting', 'holding hands', 'relaxed'],

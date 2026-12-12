@@ -121,10 +121,10 @@ export default [
     view: { yaw: 75, pitch: 8 },
     props: [{ type: 'blanket', x: 0.1, z: 0.1, w: 1.8, d: 1.5 }],
     tips: ['He sits with one knee up; she sits sideways in front of him and leans back against his knee and arm.', 'His arm holds her upper back; her arm goes up around his neck.', 'He leans down for the kiss and she tips her chin up to meet him.', 'Photographer: shoot from the side her legs point to, at shoulder height, so both profiles meet.'],
-    him: { x: -0.08, z: -0.15, seat: 0, spine: { bend: 22, twist: -14, side: -8 }, head: { nod: 30, turn: -30, tilt: -6 }, legL: { fwd: 97, knee: 4, spread: 30, foot: -6 }, legR: { fwd: 142, knee: 110, spread: 6, foot: 32 },
+    him: { x: -0.08, z: -0.15, seat: 0, spine: { bend: 22, twist: -14, side: -8 }, head: { nod: 30, turn: -30, tilt: -6 }, legL: { fwd: 97, knee: 4, spread: 34, foot: -6 }, legR: { fwd: 142, knee: 110, spread: 6, foot: 32 },
       armR: { to: 'her.shoulderBladeR', pole: [0.4, -0.6, -0.4] }, armL: { to: 'her.kneeL', pole: [0.6, -1, 0] } },
-    her: { x: 0.1, z: 0.28, yaw: 90, pitch: -18, spine: { bend: -6 }, head: { nod: -26, turn: -40 }, legL: { fwd: 128, knee: 110, foot: 20 }, legR: { fwd: 120, knee: 96, foot: 20 },
-      armR: { to: 'him.nape', pole: [0.6, 0.3, -0.2] }, armL: { to: 'self.kneeL', pole: [0.6, -1, 0] } },
+    her: { x: 0.1, z: 0.3, yaw: 90, pitch: -18, spine: { bend: -6 }, head: { nod: -26, turn: -40 }, legL: { fwd: 128, knee: 110, foot: 20 }, legR: { fwd: 120, knee: 96, foot: 20 },
+      armR: { to: 'him.nape', off: [0, 0.01, -0.01], pole: [0.6, 0.3, -0.2] }, armL: { to: 'self.kneeL', off: [0, 0.02, 0], pole: [0.6, -1, 0] } },
   },
   {
     id: 'foot-bridge', name: 'Foot Bridge', cats: ['lying', 'playful', 'candid'], tags: ['grass', 'blanket', 'feet together', 'laugh', 'silly', 'summer'],

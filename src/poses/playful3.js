@@ -40,7 +40,7 @@ export default [
     view: { yaw: 15, pitch: 3 },
     tips: ['He flexes his arm out to the side like a strongman, fist up.', 'She grabs his upper arm and elbow with both hands and tucks her feet up, as if she is hanging off his muscle.', 'She only lifts her feet for a second; he braces his arm against his side if it gets heavy.', 'Photographer: burst mode, and catch his proud face, not just her feet.'],
     him: { x: -0.22, z: 0, yaw: 15, spine: { side: -6 }, head: { look: 'her.face' }, armL: { el: 90, az: 4, bend: 95, twist: -80 }, armR: { to: 'self.hipR', off: [0, 0.04, 0], pole: [1, -0.3, -0.3] }, legL: { side: 6 }, legR: { side: 10 } },
-    her: { x: 0.33, z: 0.14, y: 0.8, yaw: -30, spine: { bend: 4 }, head: { nod: -30, tilt: 8 }, armL: { to: 'him.elbowL', pole: [1, 0, 0.4] }, armR: { to: 'him.armL', pole: [1, 0, 0.4] }, legL: { fwd: 50, knee: 100, foot: 30 }, legR: { fwd: 30, knee: 110, foot: 30 } },
+    her: { x: 0.33, z: 0.14, y: 0.8, yaw: -30, spine: { bend: 4 }, head: { nod: -30, tilt: 8 }, armL: { to: 'him.elbowL', pole: [1, 0, 0.4] }, armR: { to: 'him.armL', off: [0, -0.035, 0.045], pole: [1, 0, 0.4] }, legL: { fwd: 50, knee: 100, foot: 30 }, legR: { fwd: 30, knee: 110, foot: 30 } },
   },
   {
     id: 'paparazzi', name: 'Paparazzi Shoot', cats: ['playful', 'candid'], tags: ['phone', 'model', 'fashion', 'silly', 'street', 'diva'],
@@ -118,7 +118,7 @@ export default [
     view: { yaw: 15, pitch: 3 },
     tips: ['He holds something of hers (a phone, her sunglasses) straight up out of reach and leans back, grinning.', 'She goes up on her toes, one knee up, grabbing at his arm with a hand on his chest.', 'He holds her off by the shoulder, gently. Your 13 cm height gap does the rest.', 'Photographer: shoot from the side so his raised arm and her reach are both in frame.'],
     him: { x: -0.14, yaw: 90, spine: { bend: -10, side: 4 }, head: { look: 'her.face' }, armR: { el: 165, az: -20, bend: 5 }, armL: { to: 'her.shoulderR', pole: [0.4, -1, -0.3] }, legL: { side: 4, fwd: -8, knee: 6, foot: -14 }, legR: { side: 6, fwd: 10, knee: 12, foot: -2 } },
-    her: { x: 0.13, yaw: -90, spine: { bend: 6, side: -6 }, head: { nod: -35, turn: 10 }, armL: { to: 'him.forearmR', pole: [1, -0.4, -0.2] }, armR: { to: 'him.chest', pole: [0.5, -1, -0.3] }, legL: { fwd: 50, knee: 80, foot: 30 }, legR: { side: 2, foot: 30 } },
+    her: { x: 0.14, yaw: -90, spine: { bend: 6, side: -6 }, head: { nod: -35, turn: 10 }, armL: { to: 'him.forearmR', pole: [1, -0.4, -0.2] }, armR: { to: 'him.chest', pole: [0.5, -1, -0.3] }, legL: { fwd: 50, knee: 80, foot: 30 }, legR: { side: 2, foot: 30 } },
   },
   {
     id: 'human-armrest', name: 'Human Armrest', cats: ['playful', 'candid', 'standing'], tags: ['height difference', 'tease', 'deadpan', 'funny', 'casual', 'sassy'],

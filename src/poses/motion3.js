@@ -13,7 +13,7 @@ export default [
     view: { yaw: 16, pitch: 3 },
     tips: ['She hugs his arm with both hands as you walk, and looks up at him laughing.', 'He keeps his other hand in his pocket and looks ahead with a small smile, as if he\'s pretending not to notice.', 'Stay in step and walk slowly.', 'Photographer: shoot from the front, slightly on her side, so her face shows.'],
     him: { x: -0.2, yaw: 4, head: { turn: 6, nod: -2 }, armR: { to: 'self.hipR', off: [0, -0.04, 0.07], pole: [1, 0, -0.4] }, armL: { el: 17, az: 24, bend: 32 }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
-    her: { x: 0.175, z: -0.068, yaw: -30, spine: { twist: -12, side: -4 }, head: { look: 'him.face', tilt: -6 }, armR: { to: 'him.forearmL', off: [0.015, 0, -0.018], pole: [0.3, -1, -0.4] }, armL: { to: 'him.armL', off: [-0.026, -0.003, -0.002], pole: [0.3, -1, 0.3] }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
+    her: { x: 0.19, z: -0.068, yaw: -30, spine: { twist: -12, side: -4 }, head: { look: 'him.face', tilt: -6 }, armR: { to: 'him.forearmL', off: [0.015, 0, -0.018], pole: [0.3, -1, -0.4] }, armL: { to: 'him.armL', off: [0.03, 0.015, 0], pole: [0.3, -1, 0.3] }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
   },
   {
     id: 'big-arm-swing', name: 'Big Arm Swing', cats: ['walking', 'playful'], tags: ['laugh', 'park', 'beach', 'carefree', 'silly', 'energy'],
@@ -34,7 +34,7 @@ export default [
     view: { yaw: 14, pitch: 3 },
     tips: ['As you walk, he leans down to her ear and whispers something ridiculous. Make it a real secret.', 'She laughs and pulls her head away a little, one hand pressed to her chest.', 'His hand rests on the small of her back.', 'Photographer: burst from the front; the laugh just after the whisper is the shot.'],
     him: { x: -0.15, yaw: 8, spine: { side: 10, bend: 8, twist: 14 }, head: { nod: 22, turn: 40, tilt: 10 }, armL: { to: 'her.lowBack', pole: [0.3, 0.2, -1] }, armR: { el: 14, az: -70, bend: 18 }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
-    her: { x: 0.18, z: 0.1, yaw: -4, spine: { side: 4, bend: 6 }, head: { nod: 10, turn: -6, tilt: 8 }, armL: { to: 'self.chest', off: [-0.02, 0.02, 0.04], pole: [0.6, -1, 0] }, armR: { el: 10, az: 20, bend: 20 }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
+    her: { x: 0.19, z: 0.105, yaw: -4, spine: { side: 4, bend: 6 }, head: { nod: 10, turn: -6, tilt: 8 }, armL: { to: 'self.chest', off: [-0.02, 0.02, 0.04], pole: [0.6, -1, 0] }, armR: { el: 10, az: 20, bend: 20 }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
   },
   {
     id: 'conga-peek', name: 'Conga Peek', cats: ['walking', 'playful'], tags: ['silly', 'peekaboo', 'street', 'laugh', 'goofy', 'hide'],
@@ -69,7 +69,7 @@ export default [
     view: { yaw: 6, pitch: 3 },
     tips: ['Face each other, grab right hands and lean out, then run in a circle around your joined hands.', 'Fling your free arms out and let your heads tip back.', 'Keep your grip tight and go round a few times. Stop if either of you gets dizzy.', 'Photographer: stand still and fire a burst each time you come round side-on.'],
     him: { x: -0.45, z: -0.12, yaw: 90, pitch: -12, head: { look: 'her.face' }, armR: { el: 85, az: 85, bend: 0 }, armL: { el: 110, az: 0, bend: 10 }, legL: { fwd: 24, knee: 10, foot: 6 }, legR: { fwd: 4, knee: 30, foot: 10 } },
-    her: { x: 0.45, z: 0.12, yaw: -90, pitch: -14, head: { nod: -14, tilt: 8 }, armR: { to: 'him.handR', pole: [0.3, -1, 0] }, armL: { el: 120, az: 10, bend: 10 }, legL: { fwd: 24, knee: 10, foot: 6 }, legR: { fwd: 4, knee: 30, foot: 10 } },
+    her: { x: 0.45, z: 0.12, yaw: -90, pitch: -14, head: { nod: -14, tilt: 8 }, armR: { to: 'him.handR', off: [0, 0.015, 0], pole: [0.3, -1, 0] }, armL: { el: 120, az: 10, bend: 10 }, legL: { fwd: 24, knee: 10, foot: 6 }, legR: { fwd: 4, knee: 30, foot: 10 } },
   },
   {
     id: 'tango-stride', name: 'Tango Stride', cats: ['romantic', 'classic'], tags: ['dance', 'dramatic', 'evening', 'dressed up', 'passion', 'bold'],
@@ -89,8 +89,8 @@ export default [
     id: 'kick-up-dip', name: 'Kick-Up Dip', cats: ['romantic', 'classic'], tags: ['dance', 'dramatic', 'wedding', 'movie', 'dress', 'finale'],
     view: { yaw: 15, pitch: 3 },
     tips: ['From a dance hold, he lunges forward and lowers her back over his arm, one hand high on her back and one at her waist.', 'She arches back, flings her free arm out past her head and kicks one leg up.', 'Her other foot stays on the ground. Practise slowly a few times before the real one.', 'Photographer: shoot low and to the side, as the leg comes up.'],
-    him: { x: -0.18, z: -0.06, yaw: 90, spine: { bend: 34 }, head: { look: 'her.face' }, armR: { to: 'her.shoulderBladeL', off: [-0.029, -0.03, 0.046], pole: [0.94, -0.335, 0.09] }, armL: { to: 'her.waistBackR', off: [0.01, 0, 0], pole: [0.6, -0.8, -0.2] }, legR: { fwd: 45, knee: 65, foot: 20 }, legL: { fwd: -28, knee: 6, foot: 8 } },
-    her: { x: 0.04, z: 0.06, yaw: -72, pitch: -50, spine: { bend: -18 }, head: { nod: -30, turn: 40 }, armR: { to: 'him.shoulderL', pole: [0.6, -0.4, -0.4] }, armL: { el: 160, az: 20, bend: 10 }, legR: { fwd: -45, knee: 50, foot: 10 }, legL: { fwd: 95, side: 20, knee: 40, foot: 50 } },
+    him: { x: -0.18, z: -0.06, yaw: 90, spine: { bend: 34 }, head: { look: 'her.face' }, armR: { to: 'her.shoulderBladeL', off: [-0.029, -0.03, 0.046], pole: [0.94, -0.335, 0.09] }, armL: { to: 'her.waistBackR', off: [0.01, 0, 0], pole: [0.6, -0.8, -0.2] }, legR: { fwd: 40, knee: 65, foot: 20 }, legL: { fwd: -28, knee: 6, foot: 8 } },
+    her: { x: 0.06, z: 0.06, yaw: -72, pitch: -50, spine: { bend: -18 }, head: { nod: -30, turn: 40 }, armR: { to: 'him.shoulderL', pole: [0.6, -0.4, -0.4] }, armL: { el: 160, az: 20, bend: 10 }, legR: { fwd: -45, knee: 50, foot: 10 }, legL: { fwd: 95, side: 20, knee: 40, foot: 50 } },
   },
   {
     id: 'mid-step-kiss', name: 'Mid-Step Kiss', cats: ['walking', 'kiss', 'romantic'], tags: ['stroll', 'city', 'street', 'sweet', 'spontaneous', 'date night'],

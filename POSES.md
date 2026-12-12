@@ -93,6 +93,16 @@ So an IK hand can target any anchor on either figure, including the other person
   - Open `spread`/`side` so legs don't cross through each other.
   - Change FK arm angles that run through a chest.
 
+### Lessons from the collision pass
+- **Arm around a shoulder:** use pole `[0.5,-0.5,-1]` or `[0.6,-1,-0.6]`. The old `[0.1,0.4,-1]` puts the elbow up above her head once the arm settles.
+- **Crossed arms:** write them as FK, not IK aimed at your own arm or ribs. A good pair is armL `{ el: 30, az: 108, bend: 87, twist: 98, wrist: 19 }` with armR `{ el: 32, az: 82, bend: 85, twist: 80, wrist: 52 }`.
+- **Arm anchors sit inside the limb.** `armL/R`, `forearmL/R` and `elbowL/R` are on the bone's centre line, not the skin. A hand aimed at one needs an `off` of about 3–4 cm outward, or aim at `wristL/R` instead.
+- **Seat anchors sit inside the glutes.** `seatL/R` are about 6 cm below the hip joint. To cup a hand under someone, use an `off` of about `[0, -0.1, 0]`.
+- **Pocket hands:** the `pocketL/R` recipe sinks into a thigh that is raised forward. Move the hand off it, or lower the knee.
+- **Hand-to-hand holds are touchy.** A 1 cm change in `off` can jump the depth from 2 cm to 4.5 cm. Aim for 2.7 cm or less so small rig changes don't tip a pose over.
+- **Props aren't checked.** The collision report knows nothing about walls, boxes or benches, so check those by eye in the side view.
+- **A pose can flip.** The app's flip button mirrors a pose, and the report checks both versions (marked `(m)`). They should always give the same numbers; if they don't, that's a rig bug.
+
 ## Anchors
 
 L/R names follow the figure's own left and right.

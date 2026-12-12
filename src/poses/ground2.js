@@ -17,7 +17,7 @@ export default [
     tips: ['Sit side by side leaning back on your outside hands, inside legs stretched out.', 'Cross your stretched legs over each other at the ankles - hers on top.', 'Turn your heads to each other and laugh. Shoot from the front and a little to one side, crouched to chest height.'],
     him: { x: -0.22, z: 0, seat: 0, spine: { bend: -26, side: 6 }, legL: { fwd: 93, knee: 4, spread: 6, foot: -6 }, legR: { fwd: 140, knee: 108, spread: 12, foot: 32 },
       armR: { to: [-0.5, 0.02, -0.44] }, armL: { to: 'her.waistBackR', pole: [0.3, 0.2, -1] }, head: { look: 'her.face', tilt: 8 } },
-    her: { x: 0.2, z: 0.02, seat: 0, spine: { bend: -24, side: -6 }, legR: { fwd: 99, knee: 8, spread: 11, foot: 0 }, legL: { fwd: 140, knee: 110, spread: 8, foot: 30 },
+    her: { x: 0.22, z: 0.02, seat: 0, spine: { bend: -24, side: -6 }, legR: { fwd: 102, knee: 8, spread: 14, foot: 0 }, legL: { fwd: 140, knee: 110, spread: 8, foot: 30 },
       armL: { to: [0.46, 0.02, -0.4] }, armR: { to: 'him.thighL', off: [-0.02, 0.02, 0.1], pole: [0.4, -1, 0] }, head: { look: 'him.face', tilt: -8 } },
   },
   {
@@ -47,7 +47,7 @@ export default [
     him: { x: -0.31, z: -0.06, yaw: 14, seat: 0.36, spine: { bend: 18 }, legL: { fwd: 105, knee: 60, spread: -4, foot: 45 }, legR: { fwd: 108, knee: 64, spread: 12, foot: 44 },
       armL: { to: 'self.kneeL', off: [0, 0.03, 0.02], pole: [0.5, -1, -0.2] }, armR: { el: 30, az: 70, bend: 105, twist: 20 }, head: { look: 'her.face' } },
     her: { x: 0.29, z: -0.04, yaw: -18, seat: 0.36, spine: { bend: 4, side: -6 }, legL: { fwd: 104, knee: 62, spread: 4, foot: 42 }, legR: { fwd: 102, knee: 56, spread: -6, foot: 46 },
-      armR: { to: 'him.forearmL', pole: [0.4, -1, -0.2] }, armL: { to: 'self.kneeL', pole: [0.6, -1, 0] }, head: { nod: -14, turn: -24, tilt: -6 } },
+      armR: { to: 'him.forearmL', off: [0, 0.04, 0], pole: [0.4, -1, -0.2] }, armL: { to: 'self.kneeL', pole: [0.6, -1, 0] }, head: { nod: -14, turn: -24, tilt: -6 } },
   },
   {
     id: 'hands-on-shoulders', name: 'Hands on Shoulders', cats: ['sitting', 'romantic', 'classic'], tags: ['stool', 'chair', 'portrait', 'studio', 'elegant', 'timeless'],
@@ -56,7 +56,7 @@ export default [
     tips: ['She sits on a stool or low wall, knees together and angled to one side.', 'He stands close behind her with both hands on her shoulders; she reaches up to hold one of them.', 'Shoot at her eye level from straight in front, or a little to the side.'],
     him: { x: 0, z: -0.44, spine: { bend: 16 }, armL: { to: 'her.shoulderL', off: [0, 0.01, 0] }, armR: { to: 'her.shoulderR', off: [0, 0.01, 0] }, head: { look: 'her.headTop' }, legL: { side: 4 }, legR: { side: 3, fwd: -6 } },
     her: { x: 0, z: 0.04, yaw: 12, seat: 0.46, legL: { fwd: 78, knee: 86, spread: -8, foot: -8 }, legR: { fwd: 78, knee: 90, spread: -16, foot: -12 },
-      armR: { to: 'him.handL', pole: [0.4, -1, 0] }, armL: { to: 'self.thighL', pole: [0.5, -1, 0] }, head: { turn: 6, tilt: 6 } },
+      armR: { to: 'him.handL', off: [0, 0.02, 0], pole: [0.4, -1, 0] }, armL: { to: 'self.thighL', pole: [0.5, -1, 0] }, head: { turn: 6, tilt: 6 } },
   },
   {
     id: 'head-to-head', name: 'Head to Head', cats: ['lying', 'romantic', 'candid'], tags: ['overhead', 'grass', 'blanket', 'heads together', 'dreamy', 'flowers'],

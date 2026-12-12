@@ -1,6 +1,7 @@
 // Engine checks for the rig and every pose.  Run: jsc -m tests/rig_test.js
 import * as R from '../src/rig.js';
 import { POSES, CATEGORIES } from '../src/poses/index.js';
+import { penetrations } from '../src/collide.js';
 let fails = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fails++; print('FAIL ' + m); } };
 const figs = { him: R.buildSkeleton(R.PEOPLE.him), her: R.buildSkeleton(R.PEOPLE.her) };
 // standing heights match the real people
@@ -32,9 +33,15 @@ for (const p of POSES) {
     }
   }
   // the mirror of the mirror is the pose
-  const mm = { ...R.mirrorPose(R.mirrorPose(p)), settle: false }; const w0 = who[0]; R.applyPose(figs, { ...p, settle: false }); const a = R.anchorPos(figs[w0], 'handL').toArray();
-  R.applyPose(figs, mm); const b = R.anchorPos(figs[w0], 'handL').toArray();
-  ok(a.every((v, i) => Math.abs(v - b[i]) < 1e-6), tag + ': mirror twice is identity');
+  ok(R.mirrorPose(R.mirrorPose(p)) === p, tag + ': mirror twice is identity');
+  // nothing passes through anything by more than 3 cm (a hand resting on its target may sink 4)
+  const hits = penetrations(figs, (R.applyPose(figs, p), p), { min: 0.03 });
+  ok(!hits.length, tag + ': intersects ' + hits.slice(0, 2).map(h => `${h.a}>${h.b} ${(h.depth * 100).toFixed(1)}cm`).join(' '));
+  // the flipped pose is an exact mirror image, settled arms and all
+  const snap = () => who.flatMap(id => Object.entries(figs[id].bones).map(([k, b]) => [id + '.' + k, b.getWorldPosition(b.position.clone())]));
+  const A = new Map(snap()); R.applyPose(figs, R.mirrorPose(p)); let md = 0;
+  for (const [k, v] of snap()) { const o = A.get(k.replace(/L$/, '#').replace(/R$/, 'L').replace(/#$/, 'R')); if (o) md = Math.max(md, Math.hypot(v.x + o.x, v.y - o.y, v.z - o.z)); }
+  ok(md < 1e-4, tag + ': flipped pose is a mirror image (off by ' + (md * 100).toFixed(1) + ' cm)');
 }
 print(`${n - fails}/${n} passed, ${POSES.length} poses`);
 if (fails) throw new Error(fails + ' failures');

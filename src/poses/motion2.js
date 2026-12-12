@@ -20,7 +20,7 @@ export default [
     id: 'snug-stroll', name: 'Snug Stroll', cats: ['walking', 'candid', 'romantic'], tags: ['cozy', 'autumn', 'city', 'sweater', 'snuggle', 'stroll'],
     view: { yaw: 14, pitch: 3 },
     tips: ['He drapes his arm over her shoulders; she wraps hers around his waist.', 'She reaches up and holds the hand that hangs over her shoulder.', 'Walk toward the camera tucked close and in step - take a burst and keep walking.'],
-    him: { x: -0.18, z: -0.04, yaw: 6, spine: { side: 3 }, head: { look: 'her.headTop' }, armL: { to: 'her.shoulderL', off: [0, -0.06, 0.07], pole: [0.3, 0.2, -1] }, armR: { el: 14, az: 80, bend: 20 }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
+    him: { x: -0.2, z: -0.04, yaw: 6, spine: { side: 3 }, head: { look: 'her.headTop' }, armL: { to: 'her.shoulderL', off: [0, -0.06, 0.07], pole: [0.3, 0.2, -1] }, armR: { el: 14, az: 80, bend: 20 }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
     her: { x: 0.22, z: 0.09, yaw: -8, spine: { side: -5 }, head: { tilt: -12, turn: 6 }, armR: { to: 'him.waistBackL', off: [-0.04, -0.03, 0], pole: [0.3, 0.2, -1] }, armL: { to: 'him.handL', off: [0, 0, 0.02], pole: [0.4, -1, 0.4] }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
   },
   {
@@ -28,13 +28,13 @@ export default [
     view: { yaw: 18, pitch: 5 },
     tips: ['Walk away from the camera side by side, each with a hand in the other\'s back pocket.', 'Turn your heads toward each other so your profiles show.', 'Great for camera-shy couples. Set a tripod on burst or interval mode and just walk.'],
     him: { x: 0.2, yaw: 180, head: { look: 'her.face' }, armL: { to: 'her.seatR', off: [0, 0.02, 0.02], pole: [0.4, -0.5, -1] }, armR: { el: 14, az: 80, bend: 18 }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
-    her: { x: -0.18, yaw: 180, head: { look: 'him.face' }, armR: { to: 'him.seatL', off: [0, 0.03, 0.0], pole: [0.3, -1, -0.5] }, armL: { el: 14, az: -80, bend: 18 }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
+    her: { x: -0.19, yaw: 180, head: { look: 'him.face' }, armR: { to: 'him.seatL', off: [0, 0.03, 0.0], pole: [0.3, -1, -0.5] }, armL: { el: 14, az: -80, bend: 18 }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
   },
   {
     id: 'skyward', name: 'Skyward', cats: ['candid', 'standing'], tags: ['city', 'travel', 'skyscraper', 'trees', 'wonder', 'sightseeing'],
     view: { yaw: 12, pitch: -4 },
     tips: ['Stand close, his arm around her waist, and both look up at something tall - a tower, a tree, the sky.', 'She points it out; he follows her finger. Real curiosity beats a fake look.', 'Shoot from a little lower than chest height so the sky fills the top of the frame.'],
-    him: { x: -0.21, z: -0.06, yaw: 14, head: { nod: -40, turn: 16 }, armL: { to: 'her.waistL', pole: [0.3, 0.1, -1] }, armR: { el: 8, az: -10, bend: 16 }, legL: { side: 1 }, legR: { side: 6, fwd: -4, knee: 22, foot: -13 } },
+    him: { x: -0.22, z: -0.06, yaw: 14, head: { nod: -40, turn: 16 }, armL: { to: 'her.waistL', pole: [0.3, 0.1, -1] }, armR: { el: 8, az: -10, bend: 16 }, legL: { side: 1 }, legR: { side: 6, fwd: -4, knee: 22, foot: -13 } },
     her: { x: 0.16, z: 0.06, yaw: -8, head: { nod: -40, turn: 12, tilt: 4 }, armR: { to: 'him.waistBackL', pole: [0.3, -0.4, -1] }, armL: { el: 128, az: 62, bend: 10 }, legL: { fwd: 4, knee: 30, foot: -13 }, legR: { side: 3 } },
   },
   {
@@ -42,7 +42,7 @@ export default [
     view: { yaw: 12, pitch: 3 },
     tips: ['He stands right behind her, one arm around her waist, and points past her far shoulder at something in the distance.', 'She follows his arm with her eyes and rests a hand on it.', 'Lean your heads close. The camera stands off to the side so the pointing arm shows against the sky.'],
     him: { x: -0.2, z: -0.15, yaw: 60, spine: { bend: 6, side: 6 }, head: { nod: 6, turn: 6, tilt: 10 }, armL: { el: 100, az: 98, bend: 2 }, armR: { to: 'her.belly', off: [0, 0, 0.02], pole: [0.5, -0.4, -0.4] }, legR: { side: 4 }, legL: { side: 4, fwd: -4, knee: 22, foot: -13 } },
-    her: { x: 0.02, z: 0.0, yaw: 60, head: { nod: -4, turn: 6, tilt: 4 }, armL: { to: 'him.forearmL', off: [0, 0.02, 0], pole: [0.4, -1, -0.2] }, armR: { to: 'him.forearmR', off: [0.02, 0.02, 0.01], pole: [0.3, -1, 0.3] }, legR: { fwd: 4, knee: 30, foot: -13 }, legL: { side: 3 } },
+    her: { x: 0.02, z: 0.0, yaw: 60, head: { nod: -4, turn: 6, tilt: 4 }, armL: { to: 'him.forearmL', off: [0, 0.02, 0.015], pole: [0.4, -1, -0.2] }, armR: { to: 'him.forearmR', off: [0.02, 0.02, 0.01], pole: [0.3, -1, 0.3] }, legR: { fwd: 4, knee: 30, foot: -13 }, legL: { side: 3 } },
   },
   {
     id: 'shoulder-tap', name: 'Shoulder Tap', cats: ['candid', 'playful', 'romantic'], tags: ['first look', 'surprise', 'wedding', 'date night', 'smile', 'reveal'],

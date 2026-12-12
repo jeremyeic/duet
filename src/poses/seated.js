@@ -96,9 +96,9 @@ export default [
     view: { yaw: 10, pitch: 10 },
     tips: ['Sit close with knees up; she wraps both arms around his arm.', 'She rests her head on his shoulder; he looks down at her.', 'Shoot from the front, slightly above, from a few steps away.'],
     him: { x: -0.2, z: 0, legL: { fwd: 145, knee: 116, side: 6, foot: 30 }, legR: { fwd: 145, knee: 116, side: 10, foot: 30 },
-      armR: { to: 'self.kneeR', pole: [0.8, -1, 0] }, armL: { el: 25, az: 60, bend: 40 }, head: { look: 'her.headTop' } },
-    her: { x: 0.19, z: 0.03, spine: { side: -12 }, head: { tilt: -18, nod: 5 }, legL: { fwd: 148, knee: 118, side: -6, foot: 30 }, legR: { fwd: 148, knee: 118, side: -10, foot: 30 },
-      armR: { to: 'him.elbowL', off: [0.02, 0.02, 0.04], pole: [0.4, -1, -0.2] }, armL: { to: 'him.forearmL', off: [0.02, 0.02, 0.03], pole: [0.6, -1, 0] } },
+      armR: { to: 'self.kneeR', pole: [0.8, -1, 0] }, armL: { el: 30, az: 45, bend: 40 }, head: { look: 'her.headTop' } },
+    her: { x: 0.22, z: 0.03, spine: { side: -12 }, head: { tilt: -18, nod: 5 }, legL: { fwd: 148, knee: 118, side: -6, foot: 30 }, legR: { fwd: 148, knee: 118, side: -10, foot: 30 },
+      armR: { to: 'him.armL', off: [0, 0.05, 0.05], pole: [0.8, -1, 0] }, armL: { to: 'him.forearmL', off: [0.02, 0.03, 0.04], pole: [0.6, -1, 0] } },
   },
   {
     id: 'pillow-talk', name: 'Pillow Talk', cats: ['lying', 'close', 'romantic'], tags: ['bed', 'morning', 'cuddle', 'intimate', 'overhead', 'cozy'],

@@ -29,18 +29,23 @@ const thumbCache = new Map();
 const queue = [];
 let pumping = false;
 function thumbKey(p) { return p.id + '|' + people.him.heightIn + '|' + people.her.heightIn + '|' + JSON.stringify(looks); }
+// cards only ask for a thumbnail once they come near the screen, so a long list doesn't render 300+ at once
+const nearView = new IntersectionObserver(entries => {
+  for (const e of entries) if (e.isIntersecting) { nearView.unobserve(e.target); const job = e.target._thumb; if (job) { e.target._thumb = null; queue.push(job); } }
+  pump();
+}, { rootMargin: '400px 0px' });
 function requestThumb(p, img) {
   const k = thumbKey(p);
   if (thumbCache.has(k)) { setImg(img, thumbCache.get(k)); return; }
-  queue.push({ p, img, k }); pump();
+  img._thumb = { p, img, k }; nearView.observe(img);
 }
 function setImg(img, url) { img.src = url; img.onload = () => img.classList.add('ready'); }
 function pump() {
   if (pumping) return; pumping = true;
   const step = () => {
-    // visible cards first
-    queue.sort((a, b) => (b.img.isConnected && inView(b.img)) - (a.img.isConnected && inView(a.img)));
-    const job = queue.shift();
+    // cards on screen first
+    let i = queue.findIndex(j => j.img.isConnected && inView(j.img)); if (i < 0) i = 0;
+    const job = queue.splice(i, 1)[0];
     if (!job) { pumping = false; return; }
     if (job.img.isConnected) {
       if (!thumbCache.has(job.k)) {
@@ -55,7 +60,7 @@ function pump() {
       }
       setImg(job.img, thumbCache.get(job.k));
     }
-    setTimeout(step, 0);
+    requestAnimationFrame(() => setTimeout(step, 0));   // one thumbnail per frame, so scrolling and taps stay smooth
   };
   step();
 }

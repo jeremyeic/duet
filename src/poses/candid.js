@@ -71,7 +71,7 @@ export default [
     tags: ['back hug', 'looking up', 'gaze', 'smile', 'tender', 'golden hour'],
     view: { yaw: 50, pitch: 4 },
     tips: ['He hugs her from behind, hands meeting low on her stomach.', 'She lets her head fall back against his chest and looks straight up at him; he looks down and smiles.', 'Her hands rest over his - the upside-down eye contact makes it.', 'Photographer: from the side at shoulder height to catch both faces.'],
-    her: { x: 0.02, z: 0.07, yaw: 0, spine: { bend: -2 }, head: { nod: -32, tilt: 15 }, armL: { to: 'him.handL', off: [0, 0.01, 0.025], pole: [0.2, -1, 0] }, armR: { to: 'him.handR', off: [0, 0.01, 0.025], pole: [0.2, -1, 0] }, legL: { fwd: 8, knee: 12 }, legR: { side: 3 } },
+    her: { x: 0.02, z: 0.07, yaw: 0, spine: { bend: -2 }, head: { nod: -32, tilt: 18 }, armL: { to: 'him.handL', off: [0, 0.01, 0.025], pole: [0.2, -1, 0] }, armR: { to: 'him.handR', off: [0, 0.01, 0.025], pole: [0.2, -1, 0] }, legL: { fwd: 8, knee: 12 }, legR: { side: 3 } },
     him: { x: -0.04, z: -0.26, yaw: 0, spine: { bend: 6 }, head: { nod: 42, tilt: -8, turn: 8 }, armL: { to: 'her.belly', off: [0.05, -0.03, 0.01], pole: [1, -0.4, -0.3] }, armR: { to: 'her.belly', off: [-0.05, -0.03, 0.01], pole: [1, -0.4, -0.3] }, legL: { side: 5 }, legR: { side: 5 } },
   },
   {
@@ -80,7 +80,7 @@ export default [
     view: { yaw: -25, pitch: 3 },
     tips: ['She rises onto her toes; he lays one hand along her jaw and the other at the small of her back.', 'Bring your lips together and stop a breath short - eyes closed, nobody moves.', 'Her hand holds his wrist at her jaw, her other hand flat on his chest.', 'Photographer: from the side against the light so the gap between you shows.'],
     him: { x: 0.18, yaw: -90, spine: { bend: 10 }, head: { nod: 14, tilt: 12 }, armR: { to: 'her.cheekL', off: [0, -0.035, 0.01], pole: [0.5, -1, 0] }, armL: { to: 'her.waistBackR', pole: [0.7, -0.5, -0.4] }, legR: { side: 4 }, legL: { side: 4, fwd: -4 } },
-    her: { x: -0.15, yaw: 90, lift: 0.02, spine: { bend: 2 }, head: { nod: -10, tilt: 10 }, armR: { to: 'him.chest', off: [0, -0.04, -0.05], pole: [0.3, -1, -0.3] }, armL: { to: 'him.wristR', off: [0, -0.02, 0.02], pole: [0.4, -1, -0.2] }, legR: { foot: 24 }, legL: { fwd: 4, knee: 45, foot: 36 } },
+    her: { x: -0.15, yaw: 90, lift: 0.02, spine: { bend: 2 }, head: { nod: -10, tilt: 10 }, armR: { to: 'him.chest', off: [0, -0.04, -0.05], pole: [0.5, -1, -0.3] }, armL: { to: 'him.wristR', off: [0, -0.02, 0.02], pole: [0.4, -1, -0.2] }, legR: { foot: 24 }, legL: { fwd: 4, knee: 45, foot: 36 } },
   },
   {
     id: 'shoes-in-hand', name: 'Shoes in Hand', cats: ['walking', 'candid', 'romantic'],
@@ -120,7 +120,7 @@ export default [
     view: { yaw: 28, pitch: 3 },
     tips: ['She slides her sunglasses onto his face, one hand on each arm of the frames.', 'He ducks down to make it easy, hands on her hips, grinning at how they look on him.', 'Laugh at the result - it never fits.', 'Photographer: from her open side, at their face height.'],
     him: { x: -0.18, yaw: 90, spine: { bend: 16 }, head: { nod: 18, tilt: 4 }, armL: { to: 'her.hipR', pole: [0.5, -1, -0.3] }, armR: { to: 'her.hipL', pole: [0.5, -1, -0.3] }, legL: { side: 4, fwd: 6, knee: 10 }, legR: { side: 4, fwd: -6, knee: 8 } },
-    her: { x: 0.17, yaw: -90, head: { nod: -8, tilt: 6 }, armL: { to: 'him.earR', off: [0.02, 0, 0.01], pole: [0.4, -1, -0.2] }, armR: { to: 'him.earL', off: [0.02, 0, -0.01], pole: [0.4, -1, -0.2] }, legL: { fwd: 6, knee: 12 }, legR: { side: 3 } },
+    her: { x: 0.17, z: 0.02, yaw: -90, head: { nod: -8, tilt: 6 }, armL: { to: 'him.earR', off: [0.02, 0, 0.01], pole: [0.4, -1, -0.2] }, armR: { to: 'him.earL', off: [0.02, 0, -0.01], pole: [0.4, -1, -0.2] }, legL: { fwd: 6, knee: 12 }, legR: { side: 3 } },
   },
   {
     id: 'lipstick-smudge', name: 'Lipstick Smudge', cats: ['candid', 'playful', 'romantic'],
@@ -128,7 +128,7 @@ export default [
     view: { yaw: 0, pitch: 4 },
     tips: ['Right after a kiss on the cheek, she turns into him and rubs the lipstick mark off with her thumb.', 'He grins at the camera with an arm round her waist, very pleased with himself.', 'She laughs while she does it, other hand flat on his chest.', 'Photographer: straight on, so his grin and her hand at his cheek both show.'],
     him: { x: -0.12, yaw: 10, head: { turn: -6, tilt: -6 }, armL: { to: 'her.waistR', pole: [0.3, 0.2, -1] }, armR: { to: 'self.hipR', off: [0, -0.02, 0.06], pole: [0.3, -1, -0.6] }, legL: { side: 4 }, legR: { side: 5, fwd: 4, knee: 8 } },
-    her: { x: 0.21, z: 0.05, yaw: -65, head: { nod: -10, tilt: 8 }, armR: { to: 'him.cheekL', off: [0.01, -0.025, 0.005], pole: [0.4, -1, -0.2] }, armL: { to: 'him.chest', off: [0.04, -0.05, 0.02], pole: [0.4, -1, -0.2] }, legL: { fwd: 8, knee: 14 }, legR: { side: 3 } },
+    her: { x: 0.21, z: 0.07, yaw: -65, head: { nod: -10, tilt: 8 }, armR: { to: 'him.cheekL', off: [0.01, -0.025, 0.005], pole: [0.4, -1, -0.2] }, armL: { to: 'him.chest', off: [0.04, -0.05, 0.02], pole: [0.4, -1, -0.2] }, legL: { fwd: 8, knee: 14 }, legR: { side: 6 } },
   },
   {
     id: 'nose-tip-kiss', name: 'Nose-Tip Kiss', cats: ['kiss', 'romantic', 'candid'],
@@ -144,7 +144,7 @@ export default [
     view: { yaw: 6, pitch: 4 },
     tips: ['He holds an umbrella over you both; she tucks in tight under his arm, one arm round his waist, one hand on his umbrella arm.', 'Both peek up at the rain coming off the edge and laugh.', 'Lean your heads together - the umbrella frames the two of you.', 'Photographer: straight on and a little low, with the umbrella filling the top of the frame.'],
     him: { x: -0.13, yaw: 16, head: { nod: -12, turn: 10, tilt: 4 }, armL: { to: 'self.chest', off: [0.02, 0.04, 0.2], pole: [-0.2, -1, 0.3] }, armR: { to: 'self.hipR', off: [0, -0.02, 0.06], pole: [0.3, -1, -0.6] }, legL: { side: 4 }, legR: { side: 5, fwd: 4, knee: 8 } },
-    her: { x: 0.21, z: 0.05, yaw: -22, head: { nod: -16, tilt: -10, turn: 10 }, armR: { to: 'him.waistBackL', pole: [0.3, 0.2, -1] }, armL: { to: 'him.forearmL', off: [0, 0, 0.03], pole: [0.4, -1, -0.2] }, legL: { fwd: 8, knee: 14 }, legR: { side: 3 } },
+    her: { x: 0.245, z: 0.05, yaw: -22, head: { nod: -16, tilt: -10, turn: 10 }, armR: { to: 'him.waistBackL', pole: [0.3, 0.2, -1] }, armL: { to: 'him.forearmL', off: [0, 0, 0.03], pole: [0.4, -1, -0.2] }, legL: { fwd: 8, knee: 14 }, legR: { side: 3 } },
   },
   {
     id: 'blushing-hide', name: 'Blushing Hide', cats: ['candid', 'romantic', 'close'],
@@ -152,7 +152,7 @@ export default [
     view: { yaw: 30, pitch: 3 },
     tips: ['He says something that makes her blush; she hides her face in his chest, laughing, fists curled against him.', 'He tips his head back and laughs, one hand cradling the back of her head, the other at her waist.', 'Let the laugh run - the frame after the hide is often the best.', 'Photographer: from her side, so his laughing face is open to you.'],
     him: { x: -0.15, yaw: 90, spine: { bend: -4 }, head: { nod: -14, turn: -10, tilt: -4 }, armR: { to: 'her.backHead', off: [0, 0.01, 0.01], pole: [0.6, -0.6, -0.3] }, armL: { to: 'her.waistBackR', pole: [0.6, -0.6, -0.4] }, legL: { side: 4 }, legR: { side: 4, fwd: -5 } },
-    her: { x: 0.12, yaw: -90, spine: { bend: 14 }, head: { nod: 30, tilt: 4 }, armL: { to: 'him.chest', off: [0, -0.04, 0.06], pole: [0.2, -1, 0] }, armR: { to: 'him.chest', off: [0, -0.04, -0.06], pole: [0.2, -1, 0] }, legL: { fwd: 6, knee: 12 }, legR: { side: 3, fwd: -4 } },
+    her: { x: 0.12, z: 0.03, yaw: -90, spine: { bend: 14 }, head: { nod: 30, tilt: 4 }, armL: { to: 'him.chest', off: [0, -0.04, 0.06], pole: [0.2, -1, 0] }, armR: { to: 'him.chest', off: [0, -0.04, -0.06], pole: [0.2, -1, 0] }, legL: { fwd: 6, knee: 12 }, legR: { side: 3, fwd: -4 } },
   },
   {
     id: 'palm-reading', name: 'Palm Reading', cats: ['sitting', 'candid', 'romantic'],

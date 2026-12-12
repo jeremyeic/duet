@@ -34,7 +34,7 @@ export default [
     tips: ['Rest one shoulder on the wall and let your feet drift out a step, so your body makes a gentle diagonal.', 'Cross your outside foot over and rest it on its toe; hook your thumbs in your front pockets.', 'Look off past the camera, away from the wall.', 'Photographer: shoot from the open side so the wall leads into the frame.'],
     him: { roll: -10, head: { turn: 25, tilt: 6 },
       armL: { to: 'self.hipL', off: [-0.05, -0.08, 0.08], pole: [0.6, -0.6, -0.7] }, armR: { to: 'self.hipR', off: [0.05, -0.08, 0.08], pole: [0.6, -0.6, -0.7] },
-      legL: { side: -14, fwd: 10, knee: 18, foot: 5, toeOut: -6 }, legR: { side: 2 } },
+      legL: { side: -10, fwd: 10, knee: 18, foot: 5, toeOut: -6 }, legR: { side: 2 } },
   },
   {
     id: 'him-watch-check', name: 'Watch Check', cats: ['portrait', 'candid'], tags: ['watch', 'suit', 'dressed up', 'wedding', 'detail', 'candid'],

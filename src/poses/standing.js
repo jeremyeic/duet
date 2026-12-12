@@ -21,7 +21,7 @@ export default [
     view: { yaw: 25, pitch: 3 },
     tips: ['She rises onto her toes and pops her back foot.', 'Her hands frame his face; his hands hold her waist.', 'Tilt your heads opposite ways so noses don\'t bump.'],
     him: { x: -0.15, yaw: 90, spine: { bend: 10 }, head: { nod: 14, tilt: -12 }, armL: { to: 'her.waistBackR', pole: [0.7, -0.5, -0.4] }, armR: { to: 'her.waistBackL', pole: [0.7, -0.5, -0.4] }, legL: { side: 4 }, legR: { side: 4 } },
-    her: { x: 0.15, yaw: -90, spine: { bend: 3 }, head: { nod: -6, tilt: -8 }, armL: { to: 'him.cheekR', pole: [0.5, -0.8, -0.3] }, armR: { to: 'him.cheekL', off: [0, 0, -0.015], pole: [0.5, -0.8, -0.3] }, legL: { foot: 24 }, legR: { fwd: 4, knee: 80, foot: 45 } },
+    her: { x: 0.15, yaw: -90, spine: { bend: 3 }, head: { nod: -6, tilt: -8 }, armL: { to: 'him.cheekR', pole: [0.8, -0.8, 0] }, armR: { to: 'him.cheekL', off: [0, 0, -0.015], pole: [0.8, -0.8, 0] }, legL: { foot: 24 }, legR: { fwd: 4, knee: 80, foot: 45 } },
   },
   {
     id: 'slow-dance', name: 'Slow Dance', cats: ['romantic', 'classic'], tags: ['dance', 'wedding', 'first dance', 'elegant', 'evening'],
@@ -41,8 +41,8 @@ export default [
     id: 'cheek-kiss-laugh', name: 'Cheek Kiss', cats: ['kiss', 'candid', 'standing'], tags: ['laugh', 'joy', 'cute', 'playful', 'smile'],
     view: { yaw: 5, pitch: 3 },
     tips: ['He sneaks a kiss on her cheek; she tips her head away laughing.', 'His arm wraps around her waist, her hand lands on his chest.', 'Keep shooting - the real laugh comes a second later.'],
-    him: { x: -0.16, z: -0.06, yaw: 30, spine: { bend: 13, side: 12 }, head: { look: 'her.cheekR' }, armL: { to: 'her.waistL', pole: [0.3, 0.2, -1] }, armR: { to: 'self.hipR', off: [0, 0, 0.03] }, legL: { side: 3 }, legR: { side: 5 } },
-    her: { x: 0.12, z: 0.08, yaw: -8, head: { tilt: 6, nod: -12, turn: 10 }, armR: { to: 'him.chest', off: [-0.02, 0.04, -0.02], pole: [0.3, -1, -0.3] }, armL: { to: 'him.handL', off: [0, 0, 0.02] }, legL: { fwd: 8, knee: 14 }, legR: { side: 3 } },
+    him: { x: -0.175, z: -0.07, yaw: 30, spine: { bend: 13, side: 12 }, head: { look: 'her.cheekR' }, armL: { to: 'her.waistL', pole: [0.3, 0.2, -1] }, armR: { to: 'self.hipR', off: [0, 0, 0.03] }, legL: { side: 3 }, legR: { side: 5 } },
+    her: { x: 0.12, z: 0.08, yaw: -8, head: { tilt: 9, nod: -12, turn: 10 }, armR: { to: 'him.chest', off: [-0.02, 0.04, -0.02], pole: [0.3, -1, -0.3] }, armL: { to: 'him.handL', off: [0, 0, 0.02] }, legL: { fwd: 8, knee: 14 }, legR: { side: 3 } },
   },
   {
     id: 'nose-to-nose', name: 'Nose to Nose', cats: ['close', 'romantic'], tags: ['eskimo kiss', 'smile', 'cute', 'intimate', 'winter'],
