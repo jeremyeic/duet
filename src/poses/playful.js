@@ -4,8 +4,8 @@ export default [
     id: 'arm-in-arm', name: 'Arm in Arm', cats: ['walking', 'classic'], tags: ['stroll', 'elegant', 'city', 'easy', 'dressed up'],
     view: { yaw: 18, pitch: 3 },
     tips: ['She hooks her hand through the crook of his arm and rests it on his forearm.', 'Walk slowly and in step, leaning in toward each other a little.', 'Shoot a burst as you walk toward the camera.'],
-    him: { x: -0.22, yaw: 4, head: { look: 'her.face' }, armL: { el: 14, az: 60, bend: 88 }, armR: { el: 14, az: -60, bend: 20 }, legL: { fwd: 18, knee: 6 }, legR: { fwd: -12, knee: 20, foot: 18 } },
-    her: { x: 0.19, z: 0.02, yaw: -6, spine: { side: -3 }, head: { turn: 10, tilt: -6 }, armR: { to: 'him.forearmL', pole: [0.4, -1, -0.3] }, armL: { el: 12, az: -50, bend: 20 }, legL: { fwd: 18, knee: 6 }, legR: { fwd: -12, knee: 20, foot: 22 } },
+    him: { x: -0.24, yaw: 4, head: { look: 'her.face' }, armL: { el: 14, az: 60, bend: 88 }, armR: { el: 14, az: -60, bend: 20 }, legL: { fwd: 18, knee: 6 }, legR: { fwd: -12, knee: 20, foot: 18 } },
+    her: { x: 0.21, z: 0.02, yaw: -6, spine: { side: -3 }, head: { turn: 10, tilt: -6 }, armR: { to: 'him.forearmL', pole: [0.4, -1, -0.3] }, armL: { el: 12, az: -50, bend: 20 }, legL: { fwd: 18, knee: 6 }, legR: { fwd: -12, knee: 20, foot: 22 } },
   },
   {
     id: 'leading-the-way', name: 'Leading the Way', cats: ['walking', 'candid', 'playful'], tags: ['follow me', 'adventure', 'travel', 'look back', 'movement'],
@@ -19,7 +19,7 @@ export default [
     view: { yaw: 20, pitch: 6 },
     tips: ['Walk away from the camera holding hands, in step.', 'Turn your heads toward each other so the profiles show.', 'Great when one of you is camera shy - wide shot, lots of scenery.'],
     him: { x: 0.28, yaw: 180, head: { look: 'her.face' }, armL: { to: 'her.handR', pole: [0.3, -1, 0.2] }, armR: { el: 14, az: -70, bend: 22 }, legL: { fwd: -14, knee: 22, foot: 20 }, legR: { fwd: 20, knee: 6 } },
-    her: { x: -0.26, yaw: 180, head: { look: 'him.face' }, armR: { el: 22, az: 5, bend: 10 }, armL: { el: 14, az: 70, bend: 24 }, legL: { fwd: -14, knee: 22, foot: 24 }, legR: { fwd: 20, knee: 6 } },
+    her: { x: -0.26, yaw: 180, head: { look: 'him.face' }, armR: { el: 26, az: 10, bend: 20 }, armL: { el: 14, az: 70, bend: 24 }, legL: { fwd: -14, knee: 22, foot: 24 }, legR: { fwd: 20, knee: 6 } },
   },
   {
     id: 'the-twirl', name: 'The Twirl', cats: ['playful', 'romantic'], tags: ['dance', 'dress', 'spin', 'movement', 'wedding', 'laugh'],
@@ -32,7 +32,7 @@ export default [
     id: 'playful-pull', name: 'Playful Pull', cats: ['playful', 'candid'], tags: ['laugh', 'fun', 'lean back', 'beach', 'goofy', 'energy'],
     view: { yaw: 8, pitch: 3 },
     tips: ['Face each other, hold both hands and both lean back.', 'Keep your feet planted and arms straight - you counterbalance each other.', 'Shoot from the side so the V-shape shows.'],
-    him: { x: -0.5, yaw: 90, pitch: -14, head: { look: 'her.face' }, armL: { to: 'her.handR', pole: [0.3, -1, 0] }, armR: { to: 'her.handL', pole: [0.3, -1, 0] }, legL: { fwd: 2, knee: 6, side: 6, foot: 2 }, legR: { fwd: 8, knee: 12, side: 6, foot: 4 } },
+    him: { x: -0.5, yaw: 90, pitch: -14, head: { look: 'her.face' }, armL: { to: 'her.handR', off: [-0.035, 0, 0], pole: [0.3, -1, 0] }, armR: { to: 'her.handL', off: [-0.035, 0, 0], pole: [0.3, -1, 0] }, legL: { fwd: 2, knee: 6, side: 6, foot: 2 }, legR: { fwd: 8, knee: 12, side: 6, foot: 4 } },
     her: { x: 0.46, yaw: -90, pitch: -16, head: { nod: -12, tilt: 8 }, armR: { el: 92, az: 82, bend: 0 }, armL: { el: 92, az: 82, bend: 0 }, legL: { fwd: 2, knee: 6, side: 6, foot: 2 }, legR: { fwd: 9, knee: 14, side: 6, foot: 4 } },
   },
   {
@@ -40,13 +40,13 @@ export default [
     view: { yaw: 25, pitch: 4 },
     tips: ['He bends his knees, she hops up and wraps her legs around his waist.', 'He hooks his arms under her thighs; she holds on around his shoulders.', 'Cheek to cheek, both looking at the camera - big smiles.', 'Lift with the legs, not the back.'],
     him: { x: 0, z: 0.05, yaw: 0, spine: { bend: 18 }, head: { nod: -14, turn: 8 }, armL: { to: 'her.thighL', pole: [0.5, -0.6, -1] }, armR: { to: 'her.thighR', pole: [0.5, -0.6, -1] }, legL: { fwd: 14, knee: 24, side: 6, foot: 10 }, legR: { fwd: 10, knee: 22, side: 6, foot: 12 } },
-    her: { x: 0.07, z: -0.22, y: 1.06, pitch: 14, spine: { bend: 6, side: 4 }, head: { turn: -10, tilt: -12, nod: -6 }, armL: { to: 'him.chest', off: [-0.03, 0.03, 0], pole: [0.6, -0.6, -0.3] }, armR: { to: 'him.chest', off: [0.04, 0.05, 0.01], pole: [0.6, -0.6, -0.3] }, legL: { fwd: 76, spread: 34, knee: 92, foot: 30 }, legR: { fwd: 74, spread: 34, knee: 96, foot: 30 } },
+    her: { x: 0.03, z: -0.24, y: 1.06, pitch: 14, spine: { bend: 6, side: 4 }, head: { turn: -10, tilt: -12, nod: -6 }, armL: { to: 'him.chest', off: [-0.03, 0.03, 0], pole: [0.6, -0.6, -0.3] }, armR: { to: 'him.chest', off: [0.04, 0.05, 0.01], pole: [0.6, -0.6, -0.3] }, legL: { fwd: 76, spread: 44, knee: 92, foot: 30 }, legR: { fwd: 74, spread: 44, knee: 96, foot: 30 } },
   },
   {
     id: 'bridal-carry', name: 'Bridal Carry', cats: ['lifts', 'romantic', 'classic'], tags: ['wedding', 'carry', 'threshold', 'fairytale', 'swept away'],
     view: { yaw: 12, pitch: 4 },
     tips: ['He scoops her up with one arm behind her back and one under her knees.', 'She wraps an arm around his neck - it takes weight off his arms.', 'Look at each other, or both at the camera. Keep it short; it is heavy work.'],
-    him: { x: 0, z: 0, yaw: 0, spine: { bend: -6 }, head: { look: 'her.face' }, armR: { to: 'her.upperBack', off: [0, -0.04, 0], pole: [0.5, -1, -0.2] }, armL: { to: 'her.kneeR', off: [0, -0.07, -0.02], pole: [0.5, -1, -0.2] }, legL: { side: 6 }, legR: { side: 6 } },
+    him: { x: 0, z: 0, yaw: 0, spine: { bend: -6 }, head: { look: 'her.face' }, armR: { to: 'her.upperBack', off: [0, -0.04, 0], pole: [0.5, -1, -0.2] }, armL: { to: 'her.kneeR', off: [0.02, -0.07, -0.02], pole: [0.5, -1, -0.2] }, legL: { side: 6 }, legR: { side: 6 } },
     her: { x: 0.02, z: 0.3, y: 1.02, yaw: 90, pitch: -68, roll: 22, spine: { bend: 26 }, head: { look: 'him.face' }, armL: { to: 'him.nape', pole: [0.5, 0, -1] }, armR: { to: 'him.chest', off: [0.04, 0, 0], pole: [0.5, -1, 0] }, legL: { fwd: 70, knee: 82, foot: 20 }, legR: { fwd: 66, knee: 88, foot: 20 } },
   },
   {
@@ -60,14 +60,14 @@ export default [
     id: 'koala-hug', name: 'Koala Hug', cats: ['lifts', 'close', 'playful'], tags: ['jump', 'reunion', 'airport', 'excited', 'legs wrapped', 'fun'],
     view: { yaw: 28, pitch: 3 },
     tips: ['She jumps up and wraps her legs around his waist, ankles crossed behind his back, arms around his neck.', 'He catches her under the seat with both hands and leans back slightly.', 'Laugh into each other - shoot from the side.'],
-    him: { x: -0.13, yaw: 90, spine: { bend: -8 }, head: { look: 'her.face' }, armL: { to: 'her.seatR', pole: [0.5, -1, 0] }, armR: { to: 'her.seatL', pole: [0.5, -1, 0] }, legL: { side: 8, fwd: 6, knee: 10 }, legR: { side: 8, fwd: -6, knee: 8 } },
-    her: { x: 0.12, yaw: -90, y: 1.1, pitch: -6, head: { look: 'him.face', tilt: 6 }, armL: { to: 'him.nape', off: [0, 0, 0.05], pole: [1, 0.2, -0.3] }, armR: { to: 'him.nape', off: [0, 0, -0.05], pole: [1, 0.2, -0.3] }, legL: { fwd: 62, spread: 46, knee: 96, twist: 68, foot: 30 }, legR: { fwd: 58, spread: 46, knee: 100, twist: 72, foot: 30 } },
+    him: { x: -0.13, yaw: 90, spine: { bend: -8 }, head: { look: 'her.face' }, armL: { to: 'her.seatR', off: [-0.02, -0.1, 0], pole: [0.4, -1, -0.6] }, armR: { to: 'her.seatL', off: [-0.02, -0.1, 0], pole: [0.4, -1, -0.6] }, legL: { side: 8, fwd: 6, knee: 10 }, legR: { side: 8, fwd: -6, knee: 8 } },
+    her: { x: 0.05, yaw: -90, y: 1.2, pitch: -2, head: { look: 'him.face', tilt: 6 }, armL: { to: 'him.nape', off: [0, 0, 0.05], pole: [1, 0.2, -0.3] }, armR: { to: 'him.nape', off: [0, 0, -0.05], pole: [1, 0.2, -0.3] }, legL: { fwd: 62, spread: 46, knee: 96, twist: 68, foot: 30 }, legR: { fwd: 58, spread: 46, knee: 96, twist: 72, foot: 30 } },
   },
   {
     id: 'whisper-laugh', name: 'Whisper & Laugh', cats: ['candid', 'playful', 'close'], tags: ['secret', 'giggle', 'natural', 'laugh', 'genuine smile'],
     view: { yaw: 10, pitch: 4 },
     tips: ['He leans down and whispers something silly in her ear.', 'She laughs for real - hand to her mouth, head tipping away.', 'Keep shooting: the best frame is just after the joke lands.'],
-    him: { x: -0.12, z: -0.12, yaw: 38, spine: { bend: 12, side: 4 }, head: { look: 'her.earR' }, armL: { to: 'her.waistBackR', pole: [0.4, -1, -0.5] }, armR: { el: 8, bend: 20 }, legL: { side: 4 }, legR: { side: 4, fwd: -6 } },
+    him: { x: -0.12, z: -0.14, yaw: 38, spine: { bend: 12, side: 4 }, head: { look: 'her.earR' }, armL: { to: 'her.waistBackR', pole: [0.4, -1, -0.5] }, armR: { el: 8, bend: 20 }, legL: { side: 4 }, legR: { side: 4, fwd: -6 } },
     her: { x: 0.13, z: 0.04, yaw: -14, spine: { side: 6, bend: 4 }, head: { tilt: 16, nod: 10, turn: 10 }, armL: { to: 'self.lips', off: [0.01, -0.01, 0.02], pole: [0.4, -1, 0] }, armR: { el: 8, bend: 15 }, legL: { side: 3 }, legR: { fwd: 10, knee: 16, foot: 6 } },
   },
   {
@@ -75,14 +75,14 @@ export default [
     view: { yaw: 8, pitch: 4 },
     tips: ['He stands with his back to the camera; she hugs him and peeks over or past his shoulder.', 'Her hands show on his back - rings and nails look great here.', 'Focus on her eyes.'],
     him: { x: 0, z: 0.1, yaw: 180, head: { nod: 14, turn: -10 }, armL: { to: 'her.waistBackR', pole: [0.5, -1, -0.4] }, armR: { to: 'her.waistBackL', pole: [0.5, -1, -0.4] }, legL: { side: 4 }, legR: { side: 4 } },
-    her: { x: 0.17, z: -0.15, yaw: -8, spine: { side: 10 }, head: { turn: 10, tilt: 10 }, armL: { to: 'him.upperBack', off: [0.05, -0.1, 0], pole: [0.7, -1, -0.2] }, armR: { to: 'him.shoulderBladeL', off: [0, -0.05, 0], pole: [0.7, -1, -0.2] }, legL: { side: 3 }, legR: { fwd: 8, knee: 14 } },
+    her: { x: 0.17, z: -0.15, yaw: -8, spine: { side: 10 }, head: { turn: 10, tilt: 10 }, armL: { to: 'him.upperBack', off: [0.05, -0.1, 0.02], pole: [0.7, -1, -0.2] }, armR: { to: 'him.waistBackL', off: [0, 0.05, 0.02], pole: [0.7, -1, -0.2] }, legL: { side: 3 }, legR: { fwd: 8, knee: 14 } },
   },
   {
     id: 'run-together', name: 'Run Together', cats: ['walking', 'playful', 'candid'], tags: ['running', 'energy', 'beach', 'rain', 'laugh', 'movement'],
     view: { yaw: 22, pitch: 2 },
     tips: ['Hold hands and jog toward the camera - an easy, bouncy run.', 'Laugh at each other rather than posing.', 'Fast shutter or burst mode; pick the frame with both feet off the ground.'],
     him: { x: -0.3, yaw: 2, lift: 0.04, spine: { bend: 8 }, head: { look: 'her.face' }, armL: { to: 'her.handR', pole: [0.3, -1, -0.2] }, armR: { el: 30, az: -80, bend: 80 }, legL: { fwd: 44, knee: 52, foot: 10 }, legR: { fwd: -22, knee: 86, foot: 30 } },
-    her: { x: 0.3, yaw: -2, lift: 0.06, spine: { bend: 6 }, head: { look: 'him.face', tilt: 6 }, armR: { el: 34, az: 10, bend: 25 }, armL: { el: 30, az: -80, bend: 82 }, legL: { fwd: 42, knee: 56, foot: 14 }, legR: { fwd: -24, knee: 90, foot: 32 } },
+    her: { x: 0.3, yaw: -2, lift: 0.06, spine: { bend: 6 }, head: { look: 'him.face', tilt: 6 }, armR: { el: 38, az: 16, bend: 25 }, armL: { el: 30, az: -80, bend: 82 }, legL: { fwd: 42, knee: 56, foot: 14 }, legR: { fwd: -24, knee: 90, foot: 32 } },
   },
   {
     id: 'hand-kiss', name: 'Hand Kiss', cats: ['romantic', 'classic'], tags: ['gentleman', 'charming', 'dressed up', 'wedding', 'old fashioned'],
@@ -103,6 +103,6 @@ export default [
     view: { yaw: 18, pitch: 4 },
     tips: ['He sneaks up behind her and tickles her sides.', 'She folds forward laughing and grabs his hands.', 'This gets real laughs - shoot continuously.'],
     him: { x: -0.04, z: -0.3, yaw: 6, spine: { bend: 22 }, head: { look: 'her.head' }, armL: { to: 'her.ribsL', pole: [0.8, -0.6, -0.4] }, armR: { to: 'her.ribsR', pole: [0.8, -0.6, -0.4] }, legL: { side: 6, knee: 12, fwd: 10 }, legR: { side: 6, knee: 8 } },
-    her: { x: 0.02, z: 0.04, yaw: -4, spine: { bend: 42, side: 4 }, head: { nod: -34, tilt: 10, turn: 10 }, armL: { to: 'him.forearmL', pole: [0.3, -1, 0.2] }, armR: { to: 'him.forearmR', pole: [0.3, -1, 0.2] }, legL: { fwd: 16, knee: 24, foot: 8 }, legR: { fwd: 4, knee: 18, side: 4, foot: 14 } },
+    her: { x: 0.02, z: 0.04, yaw: -4, spine: { bend: 42, side: 4 }, head: { nod: -34, tilt: 10, turn: 10 }, armL: { to: 'him.forearmL', off: [0, 0.05, 0], pole: [1, -0.3, 0] }, armR: { to: 'him.forearmR', off: [0, 0.05, 0], pole: [1, -0.3, 0] }, legL: { fwd: 16, knee: 24, foot: 8 }, legR: { fwd: 4, knee: 18, side: 4, foot: 14 } },
   },
 ];

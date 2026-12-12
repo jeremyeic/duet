@@ -24,7 +24,7 @@ export default [
     props: [{ type: 'wall', x: 0, z: -0.262, w: 1.4, h: 2.1 }],
     tips: ['Lean your shoulders back on the wall and press one foot flat against it behind you.', 'Cross your arms loosely, hands tucked in - not a tight grip.', 'Keep your standing foot a little in front of you so the lean looks easy.', 'Photographer: step off to one side and shoot from chest height.'],
     him: { pitch: -8, head: { turn: -10, tilt: 4, nod: 5 },
-      armR: { to: 'self.ribsL', pole: [1, -0.6, 0] }, armL: { to: 'self.armR', pole: [1, -0.6, 0] },
+      armL: { el: 30, az: 108, bend: 87, twist: 98, wrist: 19 }, armR: { el: 32, az: 82, bend: 85, twist: 80, wrist: 52 },
       legL: { side: 5 }, legR: { fwd: 50, knee: 110, foot: 38, side: 4 } },
   },
   {
@@ -133,7 +133,7 @@ export default [
     view: { yaw: 10, pitch: 3 },
     tips: ['Cross your arms loosely, hands tucked, and stand with your feet shoulder-width apart.', 'Turn your body about 30 degrees from the camera and your face back to it.', 'Give a real, easy smile - crossed arms plus a smile reads confident, not closed off.', 'Photographer: shoot from chest height.'],
     him: { yaw: 25, spine: { bend: -3 }, head: { turn: -18, tilt: 4, nod: 3 },
-      armR: { to: 'self.ribsL', pole: [1, -0.6, 0] }, armL: { to: 'self.armR', pole: [1, -0.6, 0] },
+      armL: { el: 30, az: 108, bend: 87, twist: 98, wrist: 19 }, armR: { el: 32, az: 82, bend: 85, twist: 80, wrist: 52 },
       legL: { side: 6 }, legR: { side: 6 } },
   },
   {

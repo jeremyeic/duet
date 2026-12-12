@@ -191,7 +191,7 @@ function solveArmIK(fig, S, s, T, pole, swing = 0) {
   const p = V(pl[0] * s, pl[1], pl[2]).normalize().applyQuaternion(chestQ);
   p.sub(_v2.copy(u).multiplyScalar(p.dot(u)));
   if (p.lengthSq() < 1e-8) p.set(0, -1, 0); p.normalize();
-  if (swing) p.applyAxisAngle(u, swing * D2R);   // settle: swing the elbow around the shoulder-hand line
+  if (swing) p.applyAxisAngle(u, swing * s * D2R);   // settle: swing the elbow around the shoulder-hand line (mirrored per side)
   const x = (a * a - bl * bl + dist * dist) / (2 * dist), h = Math.sqrt(Math.max(0, a * a - x * x));
   const E = Sw.clone().addScaledVector(u, x).addScaledVector(p, h);
   const Tc = Sw.clone().addScaledVector(u, dist);
@@ -220,7 +220,7 @@ function lookAt(fig, Tw, tilt) {
   setHead(fig, nod, turn, tilt || 0);
 }
 
-const SETTLED = new WeakMap();
+const SETTLED = new WeakMap(), MIRROR_OF = new WeakMap(), MIRRORED = new WeakMap();
 const SWINGS = [15, -15, 30, -30, 45, -45, 60, -60, 80, -80, 100, -100, 125, -125];
 const HOLDS = /(hand|wrist)[LR]?$/;
 // Move one IK arm so it doesn't pass through a body: try swinging the elbow around the shoulder-hand line, then
@@ -260,7 +260,7 @@ function settleArm(figs, ids, k, solve) {
 const T0of = (figs, k) => target(figs, figs[k.id], k.a.to, k.a.off);
 
 // Pose both figures.  figs: {him, her} skeletons.  pose: {him:{...}, her:{...}}
-export function applyPose(figs, pose) {
+export function applyPose(figs, pose, { noSettle = false } = {}) {
   const ids = Object.keys(figs).filter(k => pose[k]);
   for (const id of ids) applyFK(figs[id], pose[id]);
   // ground (a figure sitting on the other person's lap goes after that person)
@@ -301,19 +301,29 @@ export function applyPose(figs, pose) {
   heads(false);
   // IK arms, two passes so a hand that reaches for a hand that just moved still lands
   const ikArms = [];
-  for (const id of ids) for (const [S, s] of [['L', 1], ['R', -1]]) { const a = pose[id]['arm' + S]; if (a && a.to) ikArms.push({ id, S, s, a, swing: 0, push: V(0, 0, 0) }); }
+  // a flipped pose solves its arms right-first, the original's order reflected, so hand-to-hand chains land the same
+  const sides = MIRROR_OF.has(pose) ? [['R', -1], ['L', 1]] : [['L', 1], ['R', -1]];
+  for (const id of ids) for (const [S, s] of sides) { const a = pose[id]['arm' + S]; if (a && a.to) ikArms.push({ id, S, s, a, swing: 0, push: V(0, 0, 0) }); }
   const T0 = k => target(figs, figs[k.id], k.a.to, k.a.off);
   const solve = k => { k.T = T0(k).add(k.push); solveArmIK(figs[k.id], k.S, k.s, k.T, k.a.pole, k.swing); figs[k.id].root.updateMatrixWorld(true); };
   for (let pass = 0; pass < 2; pass++) for (const k of ikArms) solve(k);
   // settle: swing elbows clear of both bodies and lift palms out of what they rest on
-  if (pose.settle !== false && ikArms.length) {
+  if (pose.settle !== false && !noSettle && ikArms.length) {
     // settled elbows and palms depend only on the pose and the two heights, so work them out once
     const key = ids.map(id => figs[id].d.H.toFixed(4) + figs[id].d.build).join('|');
     let memo = SETTLED.get(pose); if (!memo) SETTLED.set(pose, memo = {});
+    const src = MIRROR_OF.get(pose);
+    if (!memo[key] && src) {
+      // a flipped pose reuses the original's settling, reflected, so it is an exact mirror image
+      let om = SETTLED.get(src)?.[key];
+      if (!om) { applyPose(figs, src); om = SETTLED.get(src)[key]; applyPose(figs, pose, { noSettle: true }); }
+      memo[key] = {};
+      for (const [arm, r] of Object.entries(om)) memo[key][arm.replace(/[LR]$/, m => (m === 'L' ? 'R' : 'L'))] = { swing: r.swing, push: V(-r.push.x, r.push.y, r.push.z) };
+    }
     const hit = memo[key];
-    if (hit) ikArms.forEach((k, i) => { k.swing = hit[i].swing; k.push.copy(hit[i].push); });
-    else { for (const k of ikArms) settleArm(figs, ids, k, solve); memo[key] = ikArms.map(k => ({ swing: k.swing, push: k.push.clone() })); }
-    for (const k of ikArms) solve(k);   // a hand holding a hand follows it
+    if (hit) ikArms.forEach(k => { const r = hit[k.id + k.S]; if (r) { k.swing = r.swing; k.push.copy(r.push); } });
+    else { for (const k of ikArms) settleArm(figs, ids, k, solve); memo[key] = Object.fromEntries(ikArms.map(k => [k.id + k.S, { swing: k.swing, push: k.push.clone() }])); }
+    for (let pass = 0; pass < 2; pass++) for (const k of ikArms) solve(k);   // a hand holding a hand (or an elbow) follows it
   }
   for (const id of ids) figs[id].push = {};
   for (const k of ikArms) figs[k.id].push[k.S] = k.push;
@@ -350,10 +360,19 @@ export function lowestPoint(fig) {
 
 // Mirror a pose left/right (the "Flip" button).
 export function mirrorPose(pose) {
+  // the same flipped object every time, so its settled arms are worked out once; flipping twice gives the original back
+  if (MIRROR_OF.has(pose)) return MIRROR_OF.get(pose);
+  if (MIRRORED.has(pose)) return MIRRORED.get(pose);
+  const out = mirrorCopy(pose);
+  MIRRORED.set(pose, out); MIRROR_OF.set(out, pose);
+  return out;
+}
+function mirrorCopy(pose) {
   const swap = s => typeof s === 'string' ? s.replace(/([LR])$/, m => (m === 'L' ? 'R' : 'L')) : s;
   const mirFig = sp => {
     const o = JSON.parse(JSON.stringify(sp));
     if (o.x) o.x = -o.x; if (o.yaw) o.yaw = -o.yaw; if (o.roll) o.roll = -o.roll;
+    if (typeof o.seat === 'string') o.seat = swap(o.seat);
     if (o.spine) { if (o.spine.side) o.spine.side = -o.spine.side; if (o.spine.twist) o.spine.twist = -o.spine.twist; }
     if (o.head) { if (o.head.turn) o.head.turn = -o.head.turn; if (o.head.tilt) o.head.tilt = -o.head.tilt;
       if (o.head.look && typeof o.head.look === 'string') o.head.look = swap(o.head.look);

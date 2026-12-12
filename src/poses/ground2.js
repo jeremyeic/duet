@@ -18,7 +18,7 @@ export default [
     him: { x: -0.22, z: 0, seat: 0, spine: { bend: -26, side: 6 }, legL: { fwd: 93, knee: 4, spread: 6, foot: -6 }, legR: { fwd: 140, knee: 108, spread: 12, foot: 32 },
       armR: { to: [-0.5, 0.02, -0.44] }, armL: { to: 'her.waistBackR', pole: [0.3, 0.2, -1] }, head: { look: 'her.face', tilt: 8 } },
     her: { x: 0.2, z: 0.02, seat: 0, spine: { bend: -24, side: -6 }, legR: { fwd: 99, knee: 8, spread: 11, foot: 0 }, legL: { fwd: 140, knee: 110, spread: 8, foot: 30 },
-      armL: { to: [0.46, 0.02, -0.4] }, armR: { to: 'him.thighL', off: [0.02, 0, 0.12], pole: [0.4, -1, 0] }, head: { look: 'him.face', tilt: -8 } },
+      armL: { to: [0.46, 0.02, -0.4] }, armR: { to: 'him.thighL', off: [-0.02, 0.02, 0.1], pole: [0.4, -1, 0] }, head: { look: 'him.face', tilt: -8 } },
   },
   {
     id: 'the-view', name: 'The View', cats: ['sitting', 'romantic', 'candid'], tags: ['ledge', 'wall', 'sunset', 'travel', 'from behind', 'head on shoulder', 'mountains'],
@@ -27,7 +27,7 @@ export default [
     tips: ['Sit on a ledge with your legs hanging and your backs to the camera.', 'He puts an arm around her and points at something far away; she leans her head on his shoulder.', 'Shoot from behind and a little above, with the view filling the frame.'],
     him: { x: -0.18, z: -0.06, seat: 0.6, legL: { fwd: 84, knee: 80, foot: 6 }, legR: { fwd: 80, knee: 70, foot: 10 },
       armL: { to: 'her.shoulderL', pole: [0.1, 0.4, -1] }, armR: { el: 84, az: 78, bend: 6 }, head: { turn: -14, nod: -4 } },
-    her: { x: 0.2, z: 0.04, yaw: -10, seat: 0.6, spine: { side: -12 }, head: { tilt: -18, turn: -6, nod: 2 }, legL: { fwd: 82, knee: 78, foot: 8 }, legR: { fwd: 86, knee: 90, foot: 4 },
+    her: { x: 0.22, z: 0.04, yaw: -10, seat: 0.6, spine: { side: -12 }, head: { tilt: -18, turn: -6, nod: 2 }, legL: { fwd: 82, knee: 78, foot: 8 }, legR: { fwd: 86, knee: 90, foot: 4 },
       armR: { to: 'self.lapL', pole: [0.4, -1, 0] }, armL: { to: [0.45, 0.62, -0.1], pole: [0.5, -1, 0] } },
   },
   {
@@ -36,7 +36,7 @@ export default [
     tips: ['He sits with his knees up; she kneels behind him and drapes her arms over his shoulders.', 'Her chin rests on his shoulder, cheek against his - both smile at the camera.', 'He holds her forearm; shoot from the front, slightly above.'],
     him: { x: 0, z: 0.12, seat: 0, legL: { fwd: 147, knee: 119, spread: 8, foot: 28 }, legR: { fwd: 147, knee: 119, spread: 8, foot: 28 },
       armL: { to: 'her.forearmL', pole: [0.6, -1, 0] }, armR: { to: 'self.kneeR', pole: [0.8, -1, 0] }, head: { tilt: 16, turn: 4 } },
-    her: { x: 0.1, z: -0.28, spine: { bend: 35, side: 12 }, legL: { fwd: 70, knee: 160, spread: 30, foot: 85 }, legR: { fwd: 70, knee: 160, spread: 30, foot: 85 },
+    her: { x: 0.1, z: -0.28, spine: { bend: 35, side: 12 }, legL: { fwd: 70, knee: 160, spread: 30, foot: 85 }, legR: { fwd: 70, knee: 160, spread: 36, foot: 85 },
       armL: { to: 'him.chest', off: [0.03, -0.06, 0.03], pole: [0.8, 0.2, -0.2] }, armR: { to: 'him.chest', off: [-0.03, -0.03, 0.03], pole: [0.8, 0.2, -0.2] }, head: { tilt: -18, nod: -8, turn: -6 } },
   },
   {
@@ -63,7 +63,7 @@ export default [
     view: { yaw: 0, pitch: 80 },
     tips: ['Lie on your backs in opposite directions, heads side by side.', 'Turn your faces toward each other; she reaches up and touches his cheek.', 'Stand over your heads and shoot straight down.'],
     him: { x: -0.085, z: 0.42, pitch: -90, head: { turn: 35 }, armL: { el: 20, az: -32, bend: 4 }, armR: { to: 'self.chest', pole: [1, -0.3, 0] }, legL: { side: 4 }, legR: { fwd: 40, knee: 80, foot: 50 } },
-    her: { x: 0.085, z: -1.1, yaw: 180, pitch: -90, head: { turn: 35 }, armL: { to: 'him.cheekL', pole: [0.6, -0.5, 0.7] }, armR: { to: 'self.belly', pole: [1, -0.3, 0] }, legL: { fwd: 36, knee: 72, foot: 54 }, legR: { side: 4 } },
+    her: { x: 0.1, z: -1.1, yaw: 180, pitch: -90, head: { turn: 35 }, armL: { to: 'him.cheekL', pole: [0.6, -0.5, 0.7] }, armR: { to: 'self.belly', pole: [1, -0.3, 0] }, legL: { fwd: 36, knee: 72, foot: 54 }, legR: { side: 4 } },
   },
   {
     id: 'human-pillow', name: 'Human Pillow', cats: ['lying', 'candid', 'romantic'], tags: ['overhead', 'blanket', 'picnic', 'park', 'lazy', 'sunday', 'cozy'],
@@ -84,9 +84,9 @@ export default [
     id: 'cheek-to-cheek', name: 'Cheek to Cheek', cats: ['lying', 'romantic', 'candid'], tags: ['beach', 'blanket', 'grass', 'smile', 'low angle', 'cute'],
     view: { yaw: 0, pitch: 6 },
     tips: ['Lie on your stomachs side by side, propped on your elbows with your chins in your hands, feet pointing away from the camera.', 'Angle your bodies into a V so your heads meet, and press cheek to cheek.', 'Put the camera on the ground right in front of your faces.'],
-    him: { x: -0.4, z: 0, y: 0.125, yaw: 18, pitch: 90, spine: { bend: -38, side: 10 }, head: { tilt: 22, nod: -8 }, legL: { knee: 10 }, legR: { knee: 40 },
+    him: { x: -0.4, z: 0, y: 0.125, yaw: 18, pitch: 90, spine: { bend: -38, side: 10 }, head: { tilt: 16, nod: -8 }, legL: { knee: 10 }, legR: { knee: 40 },
       armL: { to: 'self.chin', off: [0.03, -0.09, 0.02], pole: [0.05, -1, 0.15] }, armR: { to: 'self.chin', off: [-0.03, -0.09, 0.02], pole: [0.05, -1, 0.15] } },
-    her: { x: 0.38, z: 0, y: 0.116, yaw: -18, pitch: 90, spine: { bend: -38, side: -10 }, head: { tilt: -22, nod: -8 }, legL: { knee: 70 }, legR: { knee: 30 },
+    her: { x: 0.38, z: 0, y: 0.116, yaw: -18, pitch: 90, spine: { bend: -38, side: -10 }, head: { tilt: -16, nod: -8 }, legL: { knee: 70 }, legR: { knee: 30 },
       armL: { to: 'self.chin', off: [0.03, -0.09, 0.02], pole: [0.05, -1, 0.15] }, armR: { to: 'self.chin', off: [-0.03, -0.09, 0.02], pole: [0.05, -1, 0.15] } },
   },
   {
@@ -101,9 +101,9 @@ export default [
     view: { yaw: 10, pitch: 6 },
     props: [{ type: 'box', x: 0, z: 0, w: 1.8, d: 0.42, h: 0.48 }],
     tips: ['Sit side by side on a low wall or a backless bench, facing opposite ways.', 'Lean your shoulders in and turn your heads for the kiss. His hand rests on the wall behind her, hers on his leg.', 'Shoot from the front or the back so you see both profiles.'],
-    him: { x: -0.25, z: 0.03, seat: 0.48, spine: { twist: 18, side: 22 }, head: { turn: 50, nod: 8, tilt: 10 }, legL: { fwd: 84, knee: 82, foot: 2 }, legR: { fwd: 80, knee: 78, foot: 2 },
+    him: { x: -0.27, z: 0.03, seat: 0.48, spine: { twist: 18, side: 22 }, head: { turn: 50, nod: 8, tilt: 10 }, legL: { fwd: 84, knee: 82, foot: 2 }, legR: { fwd: 80, knee: 78, foot: 2 },
       armL: { to: [0.06, 0.5, 0.16], pole: [0.3, -1, 0.3] }, armR: { to: 'self.lapR', pole: [0.4, -1, 0] } },
-    her: { x: 0.23, z: -0.03, yaw: 180, seat: 0.48, spine: { twist: 18, side: 20 }, head: { turn: 50, nod: -14, tilt: 10 }, legL: { fwd: 78, knee: 82, foot: -4 }, legR: { fwd: 76, knee: 78, foot: -2 },
+    her: { x: 0.25, z: -0.03, yaw: 180, seat: 0.48, spine: { twist: 18, side: 20 }, head: { turn: 50, nod: -14, tilt: 10 }, legL: { fwd: 78, knee: 82, foot: -4 }, legR: { fwd: 76, knee: 78, foot: -2 },
       armL: { to: 'him.thighL', off: [0, 0.02, 0], pole: [0.3, -1, -0.3] }, armR: { to: 'self.lapL', pole: [0.4, -1, 0] } },
   },
   {
@@ -122,9 +122,9 @@ export default [
     props: [{ type: 'step', x: 0, z: 0.5, w: 1.6, d: 0.3, h: 0.18 }, { type: 'step', x: 0, z: 0.2, w: 1.6, d: 0.3, h: 0.36 }, { type: 'step', x: 0, z: -0.1, w: 1.6, d: 0.3, h: 0.54 }, { type: 'step', x: 0, z: -0.55, w: 1.6, d: 0.6, h: 0.72 }],
     tips: ['He sits a couple of steps up; she sits between his knees a step below.', 'His arms drape over her shoulders and cross on her chest; she holds his forearms.', 'He rests his chin or cheek on her head. Shoot from the bottom of the steps.'],
     him: { x: 0, z: -0.32, seat: 0.72, spine: { bend: 34 }, head: { nod: 20 }, legL: { fwd: 98, knee: 91, spread: 16, foot: 7 }, legR: { fwd: 98, knee: 91, spread: 16, foot: 7 },
-      armL: { to: 'her.chest', off: [-0.03, 0, 0.02], pole: [0.6, 0.2, -0.6] }, armR: { to: 'her.chest', off: [0.03, 0.02, 0.02], pole: [0.6, 0.2, -0.6] } },
+      armL: { to: 'her.chest', off: [-0.04, -0.01, 0.02], pole: [0.6, 0.2, -0.6] }, armR: { to: 'her.chest', off: [0.04, 0.04, 0.03], pole: [0.6, 0.2, -0.6] } },
     her: { x: 0, z: 0.17, seat: 0.36, legL: { fwd: 120, knee: 133, spread: 8, foot: -13 }, legR: { fwd: 118, knee: 131, spread: 4, foot: -13 },
-      armL: { to: 'him.forearmL', pole: [0.6, -1, 0] }, armR: { to: 'him.forearmR', pole: [0.6, -1, 0] }, head: { tilt: 6 } },
+      armL: { to: 'him.wristR', pole: [0.6, -1, 0] }, armR: { to: 'him.wristL', pole: [0.6, -1, 0] }, head: { tilt: 6 } },
   },
   {
     id: 'tailgate', name: 'Tailgate', cats: ['sitting', 'candid', 'romantic'], tags: ['truck', 'car', 'road trip', 'wall', 'country', 'sunset', 'relaxed'],

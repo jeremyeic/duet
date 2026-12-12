@@ -12,7 +12,9 @@ function fib(n) {   // evenly spread unit directions
   for (let i = 0; i < n; i++) { const y = 1 - 2 * (i + 0.5) / n, r = Math.sqrt(1 - y * y); out.push([Math.cos(g * i) * r, y, Math.sin(g * i) * r]); }
   return out;
 }
-const DIRS = fib(40), DIRS_SMALL = fib(16);
+// mirrored copies too, so a flipped pose measures exactly like the original
+const sym = d => d.concat(d.map(([x, y, z]) => [-x, y, z]));
+const DIRS = sym(fib(32)), DIRS_SMALL = sym(fib(12));
 
 function buildShapes(build) {
   if (shapes[build]) return shapes[build];

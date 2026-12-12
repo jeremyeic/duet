@@ -22,7 +22,7 @@ export default [
     id: 'her-collarbone', name: 'Collarbone Touch', cats: ['portrait', 'standing'], tags: ['necklace', 'soft', 'elegant', 'jewelry', 'close-up', 'gentle'],
     view: { yaw: 10, pitch: 3 },
     tips: ['Rest your fingertips lightly on your collarbone or necklace - barely touching.', 'Let your other hand cross your waist and hold your elbow.', 'Chin forward and slightly down; soft smile.', 'Photographer: get close and shoot from chest height.'],
-    her: { yaw: -30, spine: { side: -3 }, head: { turn: 22, tilt: 7, nod: 4 }, armL: { to: 'self.chest', off: [0.079, 0.07, 0.023], pole: [0.2, -1, 0.2] }, armR: { to: 'self.elbowL', pole: [0.3, -1, 1] }, legR: { side: -4 }, legL: { fwd: 14, knee: 30, side: -2, foot: -8, toeOut: 10 } },
+    her: { yaw: -30, spine: { side: -3 }, head: { turn: 22, tilt: 7, nod: 4 }, armL: { to: 'self.chest', off: [0.079, 0.07, 0.023], pole: [0.2, -1, 0.2] }, armR: { to: 'self.elbowL', off: [-0.013, 0.023, -0.021], pole: [0.3, -1, 1] }, legR: { side: -4 }, legL: { fwd: 14, knee: 30, side: -2, foot: -8, toeOut: 10 } },
   },
   {
     id: 'her-chin-cradle', name: 'Chin Cradle', cats: ['portrait', 'standing'], tags: ['close-up', 'cute', 'smile', 'excited', 'soft', 'headshot'],
@@ -119,7 +119,7 @@ export default [
     view: { yaw: 55, pitch: 12 },
     props: [{ type: 'blanket', x: 0, z: 0, w: 1.9, d: 1.0 }],
     tips: ['Lie on your stomach, prop yourself on your elbows and rest your chin in your hands.', 'Bend your knees and cross your ankles up in the air.', 'Elbows a little wider than your shoulders keeps your neck long.', 'Photographer: lie down too and shoot at her eye level.'],
-    her: { yaw: 90, pitch: 90, spine: { bend: -35 }, head: { nod: -10, tilt: 6 }, armL: { el: 80, az: 82, bend: 145, twist: 42 }, armR: { el: 80, az: 82, bend: 145, twist: 42 }, legL: { fwd: 6, knee: 92, twist: 16, foot: 30 }, legR: { fwd: 6, knee: 80, twist: 12, foot: 30 } },
+    her: { yaw: 90, pitch: 90, spine: { bend: -35 }, head: { nod: -10, tilt: 6 }, armL: { el: 78, az: 78, bend: 140, twist: 42 }, armR: { el: 78, az: 78, bend: 140, twist: 42 }, legL: { fwd: 6, knee: 92, twist: 16, foot: 30 }, legR: { fwd: 6, knee: 80, twist: 12, foot: 30 } },
   },
   {
     id: 'her-hair-halo', name: 'Hair Halo', cats: ['lying', 'portrait'], tags: ['overhead', 'grass', 'blanket', 'dreamy', 'hair', 'soft'],

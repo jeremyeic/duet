@@ -6,7 +6,7 @@ export default [
     id: 'across-the-frame', name: 'Across the Frame', cats: ['walking', 'candid'], tags: ['stroll', 'profile', 'street', 'beach', 'golden hour', 'laugh'],
     view: { yaw: 8, pitch: 3 },
     tips: ['Walk slowly across in front of the camera, holding hands, not toward it.', 'She walks on the far side, half a step ahead, so both faces show.', 'Look at each other and talk - say something that makes the other laugh.', 'Photographer stays still and fires a burst as you pass; on a tripod, use a 10-shot self-timer burst.'],
-    him: { x: -0.12, z: 0.22, yaw: 90, spine: { twist: 8 }, head: { look: 'her.face' }, armL: { el: 16, az: 30, bend: 14 }, armR: { el: 14, az: -80, bend: 14 }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
+    him: { x: -0.12, z: 0.22, yaw: 90, spine: { twist: 8 }, head: { look: 'her.face' }, armL: { el: 16, az: 0, bend: 14 }, armR: { el: 14, az: -80, bend: 14 }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
     her: { x: 0.1, z: -0.22, yaw: 90, spine: { twist: -10 }, head: { look: 'him.face', tilt: -6 }, armR: { to: 'him.handL', pole: [0.3, -1, -0.2] }, armL: { el: 16, az: 80, bend: 26 }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
   },
   {
@@ -14,7 +14,7 @@ export default [
     view: { yaw: 15, pitch: 3 },
     tips: ['He walks with one hand in his pocket; she slips her arm through the loop of his elbow.', 'She holds a coffee in her free hand and laughs; he glances down at her.', 'Walk toward the camera slowly and shoot a burst - the in-between steps look the most natural.'],
     him: { x: -0.27, yaw: 4, head: { look: 'her.face' }, armL: { to: 'self.hipL', off: [0.0, -0.04, 0.07], pole: [1, 0, -0.4] }, armR: { el: 14, az: -80, bend: 18 }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
-    her: { x: 0.2, z: 0.05, yaw: -4, spine: { side: -4 }, head: { turn: 12, tilt: -10, nod: 8 }, armR: { to: 'him.forearmL', off: [0, 0.02, 0.0], pole: [0.1, -1, -0.5] }, armL: { el: 12, az: 75, bend: 112 }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
+    her: { x: 0.2, z: 0.05, yaw: -4, spine: { side: -4 }, head: { turn: 12, tilt: -10, nod: 8 }, armR: { to: 'him.forearmL', off: [0, 0.02, 0.02], pole: [0.1, -1, -0.5] }, armL: { el: 12, az: 75, bend: 112 }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
   },
   {
     id: 'snug-stroll', name: 'Snug Stroll', cats: ['walking', 'candid', 'romantic'], tags: ['cozy', 'autumn', 'city', 'sweater', 'snuggle', 'stroll'],
@@ -27,7 +27,7 @@ export default [
     id: 'back-pockets', name: 'Back Pockets', cats: ['walking', 'candid'], tags: ['from behind', 'jeans', 'casual', 'faceless', 'path', 'cheeky'],
     view: { yaw: 18, pitch: 5 },
     tips: ['Walk away from the camera side by side, each with a hand in the other\'s back pocket.', 'Turn your heads toward each other so your profiles show.', 'Great for camera-shy couples. Set a tripod on burst or interval mode and just walk.'],
-    him: { x: 0.2, yaw: 180, head: { look: 'her.face' }, armL: { to: 'her.seatR', off: [0, 0.02, 0.0], pole: [0.4, -0.5, -1] }, armR: { el: 14, az: 80, bend: 18 }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
+    him: { x: 0.2, yaw: 180, head: { look: 'her.face' }, armL: { to: 'her.seatR', off: [0, 0.02, 0.02], pole: [0.4, -0.5, -1] }, armR: { el: 14, az: 80, bend: 18 }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
     her: { x: -0.18, yaw: 180, head: { look: 'him.face' }, armR: { to: 'him.seatL', off: [0, 0.03, 0.0], pole: [0.3, -1, -0.5] }, armL: { el: 14, az: -80, bend: 18 }, legL: { fwd: 20, knee: 4, foot: 0 }, legR: { fwd: -14, knee: 34, foot: 0 } },
   },
   {
@@ -42,7 +42,7 @@ export default [
     view: { yaw: 12, pitch: 3 },
     tips: ['He stands right behind her, one arm around her waist, and points past her far shoulder at something in the distance.', 'She follows his arm with her eyes and rests a hand on it.', 'Lean your heads close. The camera stands off to the side so the pointing arm shows against the sky.'],
     him: { x: -0.2, z: -0.15, yaw: 60, spine: { bend: 6, side: 6 }, head: { nod: 6, turn: 6, tilt: 10 }, armL: { el: 100, az: 98, bend: 2 }, armR: { to: 'her.belly', off: [0, 0, 0.02], pole: [0.5, -0.4, -0.4] }, legR: { side: 4 }, legL: { side: 4, fwd: -4, knee: 22, foot: -13 } },
-    her: { x: 0.02, z: 0.0, yaw: 60, head: { nod: -4, turn: 6, tilt: 4 }, armL: { to: 'him.forearmL', pole: [0.4, -1, -0.2] }, armR: { to: 'him.forearmR', pole: [0.3, -1, 0.3] }, legR: { fwd: 4, knee: 30, foot: -13 }, legL: { side: 3 } },
+    her: { x: 0.02, z: 0.0, yaw: 60, head: { nod: -4, turn: 6, tilt: 4 }, armL: { to: 'him.forearmL', off: [0, 0.02, 0], pole: [0.4, -1, -0.2] }, armR: { to: 'him.forearmR', off: [0.02, 0.02, 0.01], pole: [0.3, -1, 0.3] }, legR: { fwd: 4, knee: 30, foot: -13 }, legL: { side: 3 } },
   },
   {
     id: 'shoulder-tap', name: 'Shoulder Tap', cats: ['candid', 'playful', 'romantic'], tags: ['first look', 'surprise', 'wedding', 'date night', 'smile', 'reveal'],
@@ -63,7 +63,7 @@ export default [
     view: { yaw: 8, pitch: -6 },
     tips: ['Face each other a big step apart, count to three, jump and high-five at the top.', 'Kick one knee up and the other foot back - it makes the jump look higher.', 'Shoot from the side and low, in burst mode. On a tripod, set a 10-shot self-timer burst and jump on the first beep.'],
     him: { x: -0.44, yaw: 90, y: 1.1, spine: { bend: -4 }, head: { nod: -20 }, armR: { el: 114, az: 86, bend: 8 }, armL: { el: 40, az: -40, bend: 30 }, legL: { fwd: 60, knee: 90, foot: 30 }, legR: { fwd: -14, knee: 96, foot: 40 } },
-    her: { x: 0.42, yaw: -90, y: 1.08, spine: { bend: -6 }, head: { nod: -28, tilt: 6 }, armL: { to: 'him.handR', pole: [0.4, -0.6, -0.4] }, armR: { el: 44, az: -40, bend: 30 }, legL: { fwd: -12, knee: 100, foot: 40 }, legR: { fwd: 58, knee: 92, foot: 30 } },
+    her: { x: 0.42, yaw: -90, y: 1.08, spine: { bend: -6 }, head: { nod: -28, tilt: 6 }, armL: { to: 'him.handR', off: [0.02, 0, 0], pole: [0.4, -0.6, -0.4] }, armR: { el: 44, az: -40, bend: 30 }, legL: { fwd: -12, knee: 100, foot: 40 }, legR: { fwd: 58, knee: 92, foot: 30 } },
   },
   {
     id: 'dance-break', name: 'Dance Break', cats: ['playful', 'candid'], tags: ['silly', 'dance', 'goofy', 'party', 'wedding', 'laugh'],

@@ -17,12 +17,17 @@ import motion3 from './motion3.js';
 import playful3 from './playful3.js';
 import soloHim2 from './soloHim2.js';
 import soloHer2 from './soloHer2.js';
+import insta from './insta.js';
+import candid from './candid.js';
+import soloHim3 from './soloHim3.js';
+import soloHer3 from './soloHer3.js';
 
 export const CATEGORIES = [
   ['close', 'Embrace'], ['kiss', 'Kiss'], ['standing', 'Standing'], ['walking', 'Walking'], ['sitting', 'Seated'],
   ['lying', 'Lying'], ['playful', 'Playful'], ['lifts', 'Lifts'], ['romantic', 'Romantic'], ['classic', 'Classic'], ['candid', 'Candid'],
-  ['portrait', 'Portrait'], ['leaning', 'Leaning'],
+  ['portrait', 'Portrait'], ['leaning', 'Leaning'], ['insta', 'Insta'],
 ];
 export const POSES = [...seed, ...standing, ...seated, ...playful, ...embrace2, ...motion2, ...ground2, ...classic2, ...soloHim, ...soloHer,
-  ...embrace3, ...standing3, ...seated3, ...ground3, ...motion3, ...playful3, ...soloHim2, ...soloHer2];
+  ...embrace3, ...standing3, ...seated3, ...ground3, ...motion3, ...playful3, ...soloHim2, ...soloHer2,
+  ...insta, ...candid, ...soloHim3, ...soloHer3];
 export default POSES;

@@ -50,8 +50,8 @@ export default [
     props: [{ type: 'wall', x: 1.075, z: -0.05, yaw: 90, w: 1.2, h: 2.1 }],
     tips: ['Stand a step away from a wall and plant your palm flat on it at shoulder height, arm long.', 'Cross your outside foot over and rest it on its toes.', 'Hook your other thumb in a pocket and look down, then up to the lens.', 'Photographer: shoot from the open side so the wall line leads to him.'],
     him: { yaw: 10, roll: 10, spine: { side: 3 }, head: { turn: -16, nod: 8, tilt: 3 },
-      armL: { to: [1.0, 1.34, -0.02], pole: [0.3, -1, -0.6] }, armR: pocketR(10),
-      legR: { side: -14, fwd: 10, knee: 18, foot: 5, toeOut: -6 }, legL: { side: 2 } },
+      armL: { to: [1.0, 1.34, -0.02], pole: [0.3, -1, -0.6] }, armR: { to: 'self.hipR', off: local(10, 0.05, -0.05, 0.09), pole: [0.5, -0.6, -0.8] },
+      legR: { side: -21, fwd: 14, knee: 24, foot: 5, toeOut: -6 }, legL: { side: 2 } },
   },
   {
     id: 'him-rail-back', name: 'Rail Back Lean', cats: ['leaning', 'portrait'], tags: ['rail', 'balcony', 'pier', 'rooftop', 'relaxed', 'confident'],
@@ -60,7 +60,7 @@ export default [
     tips: ['Lean back against a railing and rest both hands on it behind you, elbows wide.', 'Walk your feet a step forward, cross one ankle over the other and lean your weight back into your hands.', 'Chin forward and down a little, eyes to the lens.', 'Photographer: chest height, straight on or a few steps to the side.'],
     him: { z: 0.06, pitch: -12, head: { turn: -10, nod: 10, tilt: 3 },
       armL: { to: [0.25, 0.93, -0.36], pole: [0.2, -0.6, -1] }, armR: { to: [-0.25, 0.93, -0.36], pole: [0.2, -0.6, -1] },
-      legL: { fwd: 14, side: -10, knee: 6, foot: 28, toeOut: -4 }, legR: { fwd: 10, knee: 4, foot: 18 } },
+      legL: { fwd: 18, side: -16, knee: 6, foot: 30, toeOut: -4 }, legR: { fwd: 10, knee: 4, foot: 18 } },
   },
   {
     id: 'him-wall-slump', name: 'Wall Slump', cats: ['sitting', 'leaning'], tags: ['ground', 'wall', 'street', 'moody', 'relaxed', 'urban'],
@@ -118,7 +118,7 @@ export default [
     props: [{ type: 'step', x: 0, z: 0.06, w: 1.3, d: 1.12, h: 0.18 }, { type: 'step', x: 0, z: -0.14, w: 1.3, d: 0.72, h: 0.36 }, { type: 'step', x: 0, z: -0.36, w: 1.3, d: 0.28, h: 0.54 }],
     tips: ['Walk down a few steps toward the camera, one hand in your pocket.', 'Glance down at your footing, then up just past the lens.', 'Take the steps slowly so every frame is usable.', 'Photographer: stand at the bottom and shoot up slightly - it adds height to an already tall frame.'],
     him: { z: 0.08, lift: 0.18, yaw: -6, head: { nod: 14, turn: 10 },
-      armL: pocketL(-10), armR: { el: 16, az: 70, bend: 25 },
+      armL: { to: 'self.hipL', off: local(-6, -0.05, -0.05, 0.10), pole: [0.5, -0.6, -0.8] }, armR: { el: 16, az: 70, bend: 25 },
       legL: { fwd: 20, knee: 0, foot: 18 }, legR: { fwd: 30, knee: 92, foot: -40 } },
   },
   {

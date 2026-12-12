@@ -61,20 +61,20 @@ export default [
     view: { yaw: 20, pitch: 3 },
     props: [{ type: 'box', x: 0, z: -0.1, w: 0.8, d: 0.4, h: 0.72 }],
     tips: ['Perch on a high ledge with one leg reaching long to the ground.', 'Bend the other knee and hook that heel against the ledge.', 'Rest your hands on the edge beside your hips and lean forward slightly.', 'Photographer: shoot from low and to the side of the long leg.'],
-    her: { x: 0, z: 0.1, yaw: -20, seat: 0.72, spine: { bend: 6 }, head: { turn: 18, tilt: 6 }, armL: { to: [0.2, 0.735, 0.05], pole: [1, -0.6, -0.4] }, armR: { to: [-0.18, 0.735, 0.08], pole: [1, -0.6, -0.4] }, legL: { fwd: 30, knee: 8, side: -4, foot: 18 }, legR: { fwd: 82, knee: 120, foot: 20 } },
+    her: { x: 0, z: 0.1, yaw: -20, seat: 0.72, spine: { bend: 6 }, head: { turn: 18, tilt: 6 }, armL: { to: [0.2, 0.735, 0.05], pole: [1, -0.6, -0.4] }, armR: { to: [-0.21, 0.735, 0.07], pole: [1, -0.6, -0.4] }, legL: { fwd: 30, knee: 8, side: -4, foot: 18 }, legR: { fwd: 82, knee: 120, foot: 20 } },
   },
   {
     id: 'her-mermaid-sit', name: 'Mermaid Sit', cats: ['sitting', 'classic', 'portrait'], tags: ['ground', 'grass', 'beach', 'legs to side', 'dress', 'elegant'],
     view: { yaw: 15, pitch: 10 },
     tips: ['Sit on one hip with both knees bent and swept to the side, feet tucked together.', 'Lean on the hand on the other side and rest your free hand on your top knee.', 'Stretch tall through your waist and turn your face toward the light.', 'Photographer: crouch to her eye level, on the side her knees point to.'],
-    her: { roll: -50, spine: { side: 38 }, head: { tilt: 10, turn: -10 }, armR: { el: 22, az: 10, bend: 4 }, armL: { to: 'self.kneeL', pole: [0.6, -1, 0.3] }, legL: { fwd: 95, knee: 150, foot: 30 }, legR: { fwd: 88, knee: 150, foot: 30 } },
+    her: { roll: -50, spine: { side: 38 }, head: { tilt: 10, turn: -10 }, armR: { el: 22, az: 10, bend: 4 }, armL: { to: 'self.kneeL', off: [0.034, 0.036, 0.013], pole: [0.2, -1, 0.08] }, legL: { fwd: 95, knee: 150, foot: 30 }, legR: { fwd: 88, knee: 150, foot: 30 } },
   },
   {
     id: 'her-doorframe-reach', name: 'Doorframe Reach', cats: ['leaning', 'standing'], tags: ['doorway', 'door frame', 'arm up', 'home', 'city', 'editorial'],
     view: { yaw: 10, pitch: 4 },
     props: [{ type: 'box', x: 0.3, z: -0.04, w: 0.14, d: 0.3, h: 2.15 }, { type: 'box', x: -0.95, z: -0.04, w: 0.14, d: 0.3, h: 2.15 }],
     tips: ['Stand in a doorway and lean your back and shoulder into one side of the frame.', 'Reach that arm up and rest your hand on the frame above your head.', 'Hand on your hip, front ankle crossed over, and look into the room past the camera.', 'Photographer: shoot square through the doorway so the frame wraps her.'],
-    her: { x: 0.04, yaw: -25, roll: 6, spine: { side: -4 }, head: { turn: 10, tilt: 8, nod: 4 }, armL: { to: [0.215, 1.8, 0.0], pole: [1, 0.4, -0.3] }, armR: { to: 'self.hipR', off: [0, 0.05, 0], pole: [1, -0.3, -0.4] }, legL: { side: 2 }, legR: { side: -16, fwd: 12, knee: 14, foot: 14 } },
+    her: { x: 0.04, yaw: -25, roll: 6, spine: { side: -4 }, head: { turn: 10, tilt: 8, nod: 4 }, armL: { to: [0.215, 1.8, 0.0], pole: [1, 0.4, -0.3] }, armR: { to: 'self.hipR', off: [0, 0.05, 0], pole: [1, -0.3, -0.4] }, legL: { side: 2 }, legR: { side: -16, fwd: 16, knee: 14, foot: 18 } },
   },
   {
     id: 'her-wall-melt', name: 'Wall Melt', cats: ['leaning', 'portrait'], tags: ['wall', 'eyes closed', 'moody', 'city', 'dreamy', 'editorial'],
